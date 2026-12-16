@@ -1,0 +1,243 @@
+/* ---------- Large screens: vertical rail on the left ---------- */
+.nav {
+  --node: 52px;
+  position: fixed;
+  z-index: 20;
+  left: clamp(32px, 3.5vw, 64px);
+  top: 50%;
+  width: var(--node);
+  height: min(600px, calc(100svh - 160px));
+  transform: translateY(-50%);
+}
+
+.nav__rail {
+  position: absolute;
+  inset: calc(var(--node) / 2) 0;
+}
+
+.nav__line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1.5px;
+  height: 100%;
+  margin-left: -0.75px;
+  background: var(--line-strong);
+}
+
+.nav__line--fill {
+  width: 2.5px;
+  margin-left: -1.25px;
+  background: var(--text);
+  transform-origin: top;
+  transform: scaleY(var(--p));
+}
+
+.nav__node,
+.nav__dot {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--at) * 100%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--text);
+  transform: translate(-50%, -50%);
+}
+
+.nav__node {
+  width: var(--node);
+  height: var(--node);
+}
+
+.nav__dot {
+  width: 32px;
+  height: 32px;
+}
+
+.nav__face {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  background: var(--bg);
+  transition: background-color .3s, color .3s, border-color .3s;
+}
+
+.nav__face svg {
+  width: 23px;
+  height: 23px;
+}
+
+.nav__node:hover .nav__face,
+.nav__node[data-state='done'] .nav__face,
+.nav__node[data-state='parent'] .nav__face {
+  border-color: var(--text);
+}
+
+.nav__node[data-state='active'] .nav__face {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.nav__dot-face {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--text);
+  transition: background-color .3s;
+}
+
+.nav__dot:hover .nav__dot-face,
+.nav__dot[data-state='done'] .nav__dot-face,
+.nav__dot[data-state='active'] .nav__dot-face {
+  background: var(--text);
+}
+
+.nav__ring {
+  position: absolute;
+  inset: -7px;
+  border-radius: 999px;
+  border: 1.5px solid var(--text);
+  pointer-events: none;
+}
+
+.nav__dot .nav__ring {
+  inset: 5px;
+}
+
+.nav__label {
+  position: absolute;
+  left: calc(100% + 16px);
+  top: 50%;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: .8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-4px, -50%);
+  transition: opacity .18s, transform .18s;
+}
+
+.nav__node:hover .nav__label,
+.nav__dot:hover .nav__label,
+.nav__node:focus-visible .nav__label,
+.nav__dot:focus-visible .nav__label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+/* ---------- Medium screens: horizontal rail at the bottom ---------- */
+@media (max-width: 1199px) {
+  .nav {
+    --node: 46px;
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    width: auto;
+    height: calc(92px + env(safe-area-inset-bottom));
+    transform: none;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+  }
+
+  .nav__rail {
+    inset: auto;
+    top: 46px;
+    height: 0;
+    left: 50%;
+    width: min(620px, calc(100% - 112px));
+    transform: translateX(-50%);
+  }
+
+  .nav__line {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 1.5px;
+    margin: -0.75px 0 0;
+  }
+
+  .nav__line--fill {
+    width: 100%;
+    height: 2.5px;
+    margin: -1.25px 0 0;
+    transform-origin: left;
+    transform: scaleX(var(--p));
+  }
+
+  .nav__node,
+  .nav__dot {
+    top: 0;
+    left: calc(var(--at) * 100%);
+  }
+
+  .nav__label {
+    left: 50%;
+    top: auto;
+    bottom: calc(100% + 30px);
+    transform: translate(-50%, 4px);
+  }
+
+  .nav__node:hover .nav__label,
+  .nav__dot:hover .nav__label,
+  .nav__node:focus-visible .nav__label,
+  .nav__dot:focus-visible .nav__label {
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ---------- Small screens: five small dots at the bottom ---------- */
+@media (max-width: 767px) {
+  .nav {
+    height: calc(48px + env(safe-area-inset-bottom));
+    border-top: none;
+  }
+
+  .nav__rail {
+    top: 24px;
+    width: min(300px, calc(100% - 64px));
+  }
+
+  .nav__line,
+  .nav__dot,
+  .nav__ring,
+  .nav__label {
+    display: none;
+  }
+
+  .nav__node {
+    width: 44px;
+    height: 44px;
+  }
+
+  .nav__face {
+    width: 10px;
+    height: 10px;
+    border-color: var(--text);
+    background: transparent;
+    transition: width .3s, height .3s, background-color .3s;
+  }
+
+  .nav__face svg {
+    display: none;
+  }
+
+  .nav__node[data-state='active'] .nav__face,
+  .nav__node[data-state='parent'] .nav__face {
+    width: 17px;
+    height: 17px;
+    background: var(--text);
+  }
+}
