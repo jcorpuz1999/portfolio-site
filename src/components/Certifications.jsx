@@ -1,61 +1,56 @@
-import { motion } from 'framer-motion';
+import { certifications } from '../data/portfolio';
+import { PAGE_SIZE } from '../lib/stops';
+import { Logo } from './Icons';
+import { Reveal, RevealItem } from './Reveal';
 import './Certifications.css';
 
-const CERTS = [
-  { title: 'Github | Basics Guide', provider: 'Udemy', date: 'April 2023', icon: '🐙' },
-  { title: 'React & Redux for Absolute Beginners', provider: 'Udemy', date: 'December 2021', icon: '⚛️' },
-  { title: 'React Native and Redux Course using hooks', provider: 'Udemy', date: 'September 2020', icon: '📱' },
-  { title: 'React Beginners Bootcamp', provider: 'Udemy', date: 'May 2020', icon: '🚀' },
-  { title: 'Learn to Build Chatbots with Dialogflow', provider: 'Udemy', date: 'May 2020', icon: '🤖' },
-];
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 24 },
-  show: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.08, duration: 0.55, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
+function Grid({ items }) {
+  return (
+    <Reveal className="certs__grid" amount={0.1}>
+      {items.map(cert => (
+        <RevealItem key={cert.title} className="panel cert">
+          <div className="cert__top">
+            <span className="cert__logo" title={cert.provider}>
+              <Logo name={cert.logo} size={20} />
+            </span>
+            <span className="cert__provider">{cert.provider}</span>
+            <span className="cert__year">{cert.year}</span>
+          </div>
+          <h3 className="cert__title">{cert.title}</h3>
+          <p className="cert__summary">{cert.summary}</p>
+          {cert.url ? (
+            <a className="btn cert__btn" href={cert.url} target="_blank" rel="noopener noreferrer">
+              View certificate
+            </a>
+          ) : (
+            <span className="btn cert__btn btn--disabled" aria-disabled="true">Link coming soon</span>
+          )}
+        </RevealItem>
+      ))}
+    </Reveal>
+  );
+}
 
 export default function Certifications() {
+  const first = certifications.slice(0, PAGE_SIZE.certifications);
+  const rest = certifications.slice(PAGE_SIZE.certifications);
   return (
-    <section id="certifications" className="section certifications">
-      <div className="container">
-        <p className="section-label">Continuous Learning</p>
-        <h2 className="section-title">Certifications</h2>
-        <div className="divider" />
-
-        <div className="certifications__grid">
-          {CERTS.map((cert, i) => (
-            <motion.div
-              key={cert.title}
-              className="card cert-card"
-              custom={i}
-              variants={cardVariants}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.2 }}
-              id={`cert-${i}`}
-            >
-              <div className="cert-card__icon">{cert.icon}</div>
-              <div className="cert-card__body">
-                <h3 className="cert-card__title">{cert.title}</h3>
-                <div className="cert-card__meta">
-                  <span className="cert-card__provider">{cert.provider}</span>
-                  <span className="cert-card__date">{cert.date}</span>
-                </div>
-              </div>
-              <div className="cert-card__badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="20 6 9 17 4 12"/>
-                </svg>
-                Certified
-              </div>
-            </motion.div>
-          ))}
+    <>
+      <section id="certifications" className="page certs">
+        <div className="page__inner">
+          <h2 className="page__title">Certifications</h2>
+          <Grid items={first} />
         </div>
-      </div>
-    </section>
+      </section>
+
+      {rest.length > 0 && (
+        <section id="certifications-more" className="page certs">
+          <div className="page__inner">
+            <h2 className="page__title">More certifications</h2>
+            <Grid items={rest} />
+          </div>
+        </section>
+      )}
+    </>
   );
 }

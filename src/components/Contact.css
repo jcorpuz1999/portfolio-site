@@ -1,98 +1,85 @@
-.contact {
-  background: var(--color-surface-alt);
+.contact__inner {
+  max-width: 780px !important;
 }
 
-.contact__wrapper {
-  max-width: 640px;
-  margin-inline: auto;
-  text-align: center;
+.contact__rows {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 2.5rem;
 }
 
-.contact__header { width: 100%; }
-.contact__header .divider { margin-inline: auto; }
-.contact__header .section-subtitle { margin-inline: auto; text-align: center; }
-
-.contact__cards {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+.contact__row {
+  padding: 22px 0;
 }
 
-.contact__card {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  text-align: left;
+.contact__row:first-child {
+  padding-top: 0;
 }
 
-.contact__card-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  background: var(--color-tag-bg);
-  color: var(--color-accent);
+.contact__row + .contact__row {
+  border-top: 1px solid var(--line);
+}
+
+.contact__head {
   display: flex;
   align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
-.contact__card-body { flex: 1; overflow: hidden; }
-
-.contact__card-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--color-text-subtle);
-  margin-bottom: 0.2rem;
+.contact__head h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-weight: 560;
+  font-size: 1.4rem;
 }
 
-.contact__card-value {
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--color-text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  display: block;
-  transition: color var(--transition);
+.contact__head .btn {
+  padding: 9px 16px;
 }
 
-.contact__card-value:hover { color: var(--color-accent); }
+.contact__details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 8px 6px 18px;
+  min-height: 50px;
+}
 
-.contact__copy-btn {
-  width: 36px;
-  height: 36px;
+.contact__details span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-2);
+}
+
+.contact__details button {
+  flex: none;
+  min-width: 76px;
+  height: 38px;
   border-radius: 9px;
-  background: var(--color-surface-alt);
-  border: 1px solid var(--color-border);
-  color: var(--color-text-muted);
+  color: var(--text);
+  font-size: .875rem;
+  font-weight: 500;
+  transition: background-color .2s;
+}
+
+.contact__details button:hover {
+  background: var(--line);
+}
+
+.contact__footer {
   display: flex;
-  align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  transition: all var(--transition);
+  gap: 24px;
+  padding: 18px 0 26px;
+  font-size: .8125rem;
+  color: var(--text-2);
 }
 
-.contact__copy-btn:hover {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
-}
-
-.contact__copy-btn--copied {
-  color: #16a34a;
-  border-color: #22c55e;
-  background: rgba(34, 197, 94, 0.08);
-}
-
-.contact__cta {
-  margin-top: 0.5rem;
-  font-size: 1rem;
-  padding: 0.85rem 2.5rem;
+.contact__footer a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
