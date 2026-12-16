@@ -45,7 +45,7 @@ export default function Home() {
           </h1>
 
           <motion.p className="home__role" variants={fade}>
-            {profile.role} at {profile.company}
+            {profile.role} {profile.company && ` at ${profile.company}` }
           </motion.p>
 
           <motion.div className="home__summary panel" variants={fade}>

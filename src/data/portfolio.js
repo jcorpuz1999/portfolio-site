@@ -16,7 +16,7 @@ export const profile = {
   lastName: 'Corpuz',
   fullName: 'Jeremiah Brillantes Corpuz',
   role: 'Frontend Engineer',
-  company: 'iScale Solutions Inc.',
+  company: '',
   status: 'Available for opportunities',
   summary: [
     'Detail-oriented Frontend Software Engineer with 8 years of professional experience specializing in mobile and web development. Passionate about building seamless, user-centric applications using Flutter and React Native. Highly skilled in working independently to bring a combination of minimalist and material design principles to life through clean code and responsive interfaces.',
@@ -29,7 +29,7 @@ export const details = [
   { label: 'Phone', value: '+63 969 5737 203', href: 'tel:+639695737203' },
   { label: 'Company', value: 'iScale Solutions Inc.' },
   { label: 'Years of experience', value: '8+' },
-  { label: 'Uptime delivered', value: '99.9%' },
+  { label: 'Uptime delivered', value: '95%' },
 ];
 
 export const education = [
@@ -44,18 +44,18 @@ export const education = [
  * logo: a key from logos.js. stars: 1 to 5.
  */
 export const skills = [
-  { name: 'Flutter', logo: 'flutter', stars: 4, summary: 'Cross-platform iOS and Android apps with a native-level experience.' },
   { name: 'React Native', logo: 'react', stars: 5, summary: 'Mobile apps for iOS and Android, with Redux for state management.' },
   { name: 'ReactJS', logo: 'react', stars: 5, summary: 'Web interfaces built with clean code and responsive layouts.' },
   { name: 'JavaScript (ES6)', logo: 'javascript', stars: 5, summary: 'My main language for React and React Native work.' },
+  { name: 'Flutter', logo: 'flutter', stars: 4, summary: 'Cross-platform iOS and Android apps with a native-level experience.' },
   { name: 'Dart', logo: 'dart', stars: 4, summary: 'The language behind my Flutter applications.' },
   { name: 'CSS3', logo: 'css', stars: 4, summary: 'Responsive styling in both minimalist and material design.' },
   { name: 'Redux', logo: 'redux', stars: 4, summary: 'Predictable state management for React and React Native apps.' },
   { name: 'MobX', logo: 'mobx', stars: 4, summary: 'Reactive state management for my Flutter apps.' },
   { name: 'Firebase', logo: 'firebase', stars: 4, summary: 'Backend services integrated into mobile and web products.' },
   { name: 'REST & GraphQL', logo: 'graphql', stars: 4, summary: 'Connecting front ends to backend systems, APIs and webhooks.' },
-  { name: 'Google Cloud', logo: 'googlecloud', stars: 3, summary: 'Google Maps, Geocoding, Map Autocomplete and Google Auth.' },
   { name: 'Git & GitHub', logo: 'git', stars: 4, summary: 'Branching, stashing and pull requests, all from the terminal.' },
+  { name: 'Google Cloud', logo: 'googlecloud', stars: 3, summary: 'Google Maps, Geocoding, Map Autocomplete and Google Auth.' },
 ];
 
 export const toolkit = [
@@ -113,18 +113,19 @@ export const experience = {
  * Six cards per screen; a seventh creates the continuation dot automatically.
  */
 export const certifications = [
-  { title: 'Github | Basics Guide', provider: 'Udemy', logo: 'udemy', year: '2023', url: '', summary: 'Repositories, branches, commits and pull requests with Git and GitHub.' },
-  { title: 'React & Redux for Absolute Beginners', provider: 'Udemy', logo: 'udemy', year: '2021', url: '', summary: 'Building React components and managing app state with Redux.' },
-  { title: 'React Native and Redux Course using hooks', provider: 'Udemy', logo: 'udemy', year: '2020', url: '', summary: 'Mobile app development with React Native, React hooks and Redux.' },
-  { title: 'React Beginners Bootcamp', provider: 'Udemy', logo: 'udemy', year: '2020', url: '', summary: 'React fundamentals: JSX, components, props and state.' },
-  { title: 'Learn to Build Chatbots with Dialogflow', provider: 'Udemy', logo: 'udemy', year: '2020', url: '', summary: 'Designing conversational flows with intents and entities in Dialogflow.' },
+  { title: 'Github | Basics Guide', provider: 'Udemy', logo: 'udemy', year: '2023', url: 'https://www.udemy.com/certificate/UC-86f1aa14-3b9b-4726-a7b4-8e262cd27f56/', summary: 'Repositories, branches, commits and pull requests with Git and GitHub.' },
+  { title: 'React & Redux for Absolute Beginners', provider: 'Udemy', logo: 'udemy', year: '2021', url: 'https://www.udemy.com/certificate/UC-657a3671-0641-4cf8-a670-04027052bd6b/', summary: 'Building React components and managing app state with Redux.' },
+  { title: 'React Native and Redux Course using hooks', provider: 'Udemy', logo: 'udemy', year: '2020', url: 'https://www.udemy.com/certificate/UC-129acd73-e344-4c12-88b4-d3a47e8389bf/', summary: 'Mobile app development with React Native, React hooks and Redux.' },
+  { title: 'React Beginners Bootcamp', provider: 'Udemy', logo: 'udemy', year: '2020', url: 'https://www.udemy.com/certificate/UC-609c622e-c7fe-4698-a257-905c8180b5d9/', summary: 'React fundamentals: JSX, components, props and state.' },
+  { title: 'Learn to Build Chatbots with Dialogflow', provider: 'Udemy', logo: 'udemy', year: '2020', url: 'https://www.udemy.com/certificate/UC-33c68793-f7b0-4e87-bcce-b6d1b0dd9d8d/', summary: 'Designing conversational flows with intents and entities in Dialogflow.' },
 ];
 
 /* Leave url empty to show "Link coming soon". */
 export const contacts = [
   { site: 'Email', logo: 'email', action: 'Send email', url: 'mailto:jeremiah.corpuz25@gmail.com', details: 'jeremiah.corpuz25@gmail.com' },
   { site: 'LinkedIn', logo: 'linkedin', action: 'Visit profile', url: 'https://www.linkedin.com/in/jeremiah-corpuz-9b6392195/', details: 'linkedin.com/in/jeremiah-corpuz-9b6392195' },
-  { site: 'Facebook', logo: 'facebook', action: 'Visit profile', url: '', details: 'Personal Facebook account' },
+  { site: 'Facebook', logo: 'facebook', action: 'Visit profile', url: 'https://www.facebook.com/jeremiah.corpuz.311/', details: 'Personal Facebook account' },
+  { site: 'Resume', logo: 'resume', action: 'View Resume', url: 'https://drive.google.com/file/d/1NBQ_pDUlC55RPRXD2AkYWfBf-nEjseh2/view?usp=drive_link', details: 'Professional resume' },
 ];
 
-export const github = 'https://github.com/jeremiahcorpuz';
+export const github = 'https://github.com/jcorpuz1999';

@@ -40,7 +40,7 @@ function Row({ contact }) {
         <span>{contact.details}</span>
         {contact.url && (
           <button type="button" onClick={copy} aria-live="polite">
-            {copied ? 'Copied' : 'Copy'}
+            {copied ? 'Copied' : 'Copy URL'}
           </button>
         )}
       </div>
