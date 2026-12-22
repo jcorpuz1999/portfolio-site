@@ -1,0 +1,127 @@
+/* A vertical line with a node per project, echoing the portfolio's navigation. */
+.projects {
+  position: relative;
+  margin-top: clamp(36px, 7vh, 72px);
+  padding-left: 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.projects::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 14px;
+  bottom: 14px;
+  width: 1.5px;
+  background: var(--line-strong);
+}
+
+.project-wrap {
+  position: relative;
+}
+
+.project__node {
+  position: absolute;
+  left: -46px;
+  top: 28px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: 0 0 0 6px var(--bg);
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  overflow: hidden;
+}
+
+.project__shot {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-right: 1.5px solid var(--line);
+  background: color-mix(in srgb, var(--text) 6%, var(--bg));
+  min-height: 280px;
+}
+
+.project__shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+
+.project:hover .project__shot img { transform: scale(1.035); }
+
+.project__body {
+  padding: clamp(22px, 2.6vw, 36px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.project__kind {
+  font-size: .9rem;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.project__title {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-weight: 560;
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  line-height: 1.12;
+  letter-spacing: -.015em;
+}
+
+.project__summary {
+  margin-top: 14px;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.project__tags {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project__tags li {
+  padding: 4px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: .84rem;
+  color: var(--text-2);
+}
+
+.project__actions {
+  margin-top: auto;
+  padding-top: 26px;
+  display: flex;
+  gap: 12px;
+}
+
+@media (max-width: 899px) {
+  .project { grid-template-columns: 1fr; }
+  .project__shot {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    border-right: 0;
+    border-bottom: 1.5px solid var(--line);
+  }
+}
+
+@media (max-width: 560px) {
+  .projects { padding-left: 30px; gap: 22px; }
+  .projects::before { left: 4px; }
+  .project__node { left: -30px; width: 9px; height: 9px; top: 22px; box-shadow: 0 0 0 5px var(--bg); }
+}

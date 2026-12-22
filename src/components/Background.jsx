@@ -104,7 +104,8 @@ export default function Background() {
     };
 
     const loop = now => {
-      const dt = Math.min((now - last) / 1000, 0.05);
+      // The first frame's timestamp can be a hair older than `last`, so keep dt at 0 or more.
+      const dt = Math.max(0, Math.min((now - last) / 1000, 0.05));
       last = now;
       draw(dt);
       raf = requestAnimationFrame(loop);

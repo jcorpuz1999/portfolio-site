@@ -150,6 +150,39 @@ button { cursor: pointer; font: inherit; color: inherit; border: none; backgroun
 }
 
 /* ==========================================
+   ROUTE LOADING
+   ========================================== */
+.route-loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 50;
+}
+
+.route-loading__bar {
+  position: relative;
+  width: 96px;
+  height: 1.5px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+
+.route-loading__bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: var(--text);
+  animation: route-load 1s cubic-bezier(0.55, 0, 0.3, 1) infinite;
+}
+
+@keyframes route-load {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+
+/* ==========================================
    LINE TO NEXT SCROLL
    ========================================== */
 .next-line {

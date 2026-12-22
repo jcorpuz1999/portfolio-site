@@ -76,9 +76,14 @@ export const experience = {
   projects: [
     {
       name: 'FishingKaki Marketplace',
-      duration: '',
+      duration: '2023 – 2026',
       description: 'Worked independently to drive front-end technical development for the FishingKaki Marketplace, an ecommerce site, taking full ownership of UI/UX decisions by blending modern minimalist and material design principles with rich LottieFiles animations and extensive icon sets.',
       images: [fk3, fk_v2_6, fk_v2_7, fk_screenshot1, fk_rec_v2_1, fk_rec_v2_2, fk_rec_v3_1],
+    },
+    {
+      name: 'FishingKaki Classifieds',
+      duration: '2019 – 2023',
+      description: 'Owned the front-end architecture of a classifieds marketplace serving 50,000–100,000 active users, built with React, Redux, and GraphQL, then extended it into a React Native app with feature parity. Designed and shipped a subscription feature that lets sellers pay a recurring fee to promote their posts to the homepage.',
     },
     {
       name: 'Cross-platform mobile apps',
