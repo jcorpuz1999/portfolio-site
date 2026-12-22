@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { profile } from '../data/portfolio';
 import { scrollToId } from '../lib/stops';
@@ -53,6 +54,7 @@ export default function Home() {
             <div className="home__actions">
               <a className="btn btn--solid" href="#contact" onClick={go('contact')}>Get in touch</a>
               <a className="btn" href="#experience" onClick={go('experience')}>See my work</a>
+              <Link className="btn" to="/projects">Templates &amp; side projects</Link>
             </div>
           </motion.div>
         </motion.div>

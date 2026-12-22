@@ -128,8 +128,10 @@
     align-items: flex-start;
     font-size: clamp(3.2rem, 17vw, 5.5rem);
   }
-  .home__summary { padding: 20px; }
-  .home__summary p { font-size: .98rem; line-height: 1.65; }
+  .home__summary { padding: 16px 18px; }
+  .home__summary p { font-size: .94rem; line-height: 1.58; }
+  .home__actions { margin-top: 16px; gap: 10px; }
+  .home .btn { padding-block: 9px; }
 }
 
 /* Short laptop screens: keep the whole first screen above the fold. */
