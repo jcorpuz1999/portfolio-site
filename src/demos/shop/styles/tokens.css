@@ -1,0 +1,90 @@
+/* Design tokens for the Alon Goods storefront. Everything else reads these. */
+
+.shop {
+  --s-font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --s-font: 'Hanken Grotesk Variable', 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+  /* Type: three display sizes, then a quiet scale for everything else. */
+  --s-t-xs: 0.8125rem;
+  --s-t-sm: 0.9375rem;
+  --s-t-md: 1.0625rem;
+  --s-t-lg: 1.3rem;
+  --s-t-xl: 1.75rem;
+  --s-t-2xl: clamp(2.1rem, 4.2vw, 3.1rem);
+  --s-t-3xl: clamp(2.9rem, 8vw, 5.6rem);
+
+  /* Space, on a 4px grid. */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+  --s-9: 7rem;
+  --s-gutter: clamp(16px, 4vw, 40px);
+
+  --s-r-sm: 8px;
+  --s-r: 14px;
+  --s-r-lg: 24px;
+
+  /* Motion: short and eased, enter slower than exit, no bounce. */
+  --s-dur-fast: 150ms;
+  --s-dur-base: 240ms;
+  --s-dur-slow: 400ms;
+  --s-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --s-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --s-ease-io: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Colour, light. Brand teal for action, marigold only for highlights. */
+  --s-bg: #f1f6f4;
+  --s-surface: #ffffff;
+  --s-sunk: #e2ece8;
+  --s-ink: #0c2a2e;
+  --s-muted: #4a6568;
+  --s-line: #cddbd6;
+  --s-brand: #0d5559;
+  --s-brand-hover: #0a4246;
+  --s-on-brand: #ffffff;
+  --s-tint: #dcebe6;
+  --s-accent: #f3b642;
+  --s-on-accent: #3a2600;
+  --s-good: #0e7656;
+  --s-good-bg: #dff1ea;
+  --s-bad: #b3261e;
+  --s-bad-bg: #fbe6e3;
+  --s-warn: #8f5400;
+  --s-warn-bg: #fdf0d4;
+  --s-focus: #1a62c9;
+  --s-shadow: 0 1px 2px rgba(12, 42, 46, 0.06), 0 8px 24px rgba(12, 42, 46, 0.07);
+  --s-shadow-lg: 0 24px 60px rgba(12, 42, 46, 0.2);
+  --s-scrim: rgba(7, 26, 29, 0.5);
+  --s-bar: #0c2a2e;
+}
+
+[data-theme='dark'] .shop {
+  --s-bg: #081a1d;
+  --s-surface: #0f2428;
+  --s-sunk: #0b1f22;
+  --s-ink: #e6f1ee;
+  --s-muted: #9bb5b3;
+  --s-line: #214046;
+  --s-brand: #4cc5ba;
+  --s-brand-hover: #67d3c9;
+  --s-on-brand: #042325;
+  --s-tint: #123238;
+  --s-accent: #f3b642;
+  --s-on-accent: #3a2600;
+  --s-good: #55d6a6;
+  --s-good-bg: #11392f;
+  --s-bad: #ff9088;
+  --s-bad-bg: #3d1d1e;
+  --s-warn: #f2b74f;
+  --s-warn-bg: #3a2c10;
+  --s-focus: #86bcff;
+  --s-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+  --s-shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
+  --s-scrim: rgba(2, 10, 12, 0.66);
+  --s-bar: #030f11;
+}
