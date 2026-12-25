@@ -6,6 +6,7 @@
 
 import emailThumb from '../assets/projects/email.png';
 import adminThumb from '../assets/projects/admin.png';
+import shopThumb from '../assets/projects/shop.png';
 
 export const projects = [
   {
@@ -29,5 +30,16 @@ export const projects = [
     to: '/projects/admin',
     thumb: adminThumb,
     thumbAlt: 'Preview of the store admin dashboard',
+  },
+  {
+    id: 'shop',
+    kind: 'E-commerce',
+    title: 'Alon Goods storefront',
+    summary:
+      'A complete online shop, from first visit to order tracking. Browse and filter products, pick colours, add to a cart drawer, apply a discount code, then check out in steps with delivery dates, address and payment checks. Orders placed here appear in the store admin. Built with atomic design, a small set of motion rules and careful microinteractions, all explained on its design notes page.',
+    tags: ['React', 'Atomic design', 'UX motion', 'Checkout flow', 'Accessibility'],
+    to: '/projects/shop',
+    thumb: shopThumb,
+    thumbAlt: 'Preview of the Alon Goods storefront home page',
   },
 ];

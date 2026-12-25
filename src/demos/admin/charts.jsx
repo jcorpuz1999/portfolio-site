@@ -7,6 +7,7 @@ import {
 import { useInView, useSize } from './hooks';
 import { fmtDay, fmtMonth, fmtWeekday, num, pct, peso, pesoCompact } from './format';
 import { SERIES } from './chartUtils';
+import Photo from '../Photo';
 
 /*
  * Charts are drawn with d3 (scales, shapes, stacking) and rendered by React,
@@ -262,7 +263,7 @@ export function BarList({ items, format, color = 'var(--c1)', ramp }) {
         const inner = (
           <>
             <span className="a-bars__label">
-              {d.thumb && <img src={d.thumb} alt="" width={28} height={28} />}
+              {d.thumb && <Photo name={d.thumb} w={56} alt="" width={28} height={28} />}
               <span>{d.label}{d.sub && <small>{d.sub}</small>}</span>
             </span>
             <span className="a-bars__track" aria-hidden="true">

@@ -1,0 +1,55 @@
+.shop {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--s-bg);
+  color: var(--s-ink);
+  font-family: var(--s-font);
+  font-size: var(--s-t-md);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.shop *, .shop *::before, .shop *::after { box-sizing: border-box; }
+.shop :where(h1, h2, h3, h4) {
+  margin: 0;
+  font-family: var(--s-font-display);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.shop :where(p) { margin: 0; text-wrap: pretty; }
+.shop :where(a) { color: inherit; }
+.shop :where(img, svg) { display: block; max-width: 100%; }
+.shop :where(button, input, select, textarea) { font: inherit; color: inherit; }
+.shop :focus-visible { outline: 3px solid var(--s-focus); outline-offset: 2px; border-radius: 4px; }
+.shop ::selection { background: var(--s-accent); color: var(--s-on-accent); }
+
+.s-wrap { width: min(1240px, 100% - 2 * var(--s-gutter)); margin-inline: auto; }
+.s-wrap--narrow { width: min(760px, 100% - 2 * var(--s-gutter)); }
+.s-main { flex: 1; }
+.s-page { padding-bottom: var(--s-8); }
+.s-page:has(> .s-news:last-child) { padding-bottom: 0; }
+.s-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.s-skip { position: absolute; left: var(--s-4); top: -60px; z-index: 100; background: var(--s-brand); color: var(--s-on-brand); padding: var(--s-2) var(--s-4); border-radius: var(--s-r-sm); }
+.s-skip:focus { top: var(--s-3); }
+
+.s-h1 { font-size: var(--s-t-2xl); }
+.s-h2 { font-size: var(--s-t-xl); }
+.s-h3 { font-size: var(--s-t-lg); }
+.s-lead { font-size: var(--s-t-lg); color: var(--s-muted); max-width: 52ch; line-height: 1.5; }
+.s-muted { color: var(--s-muted); }
+.s-small { font-size: var(--s-t-sm); }
+.s-xs { font-size: var(--s-t-xs); }
+.s-section { padding-block: var(--s-8); }
+.s-section--tight { padding-block: var(--s-7); }
+.s-sectionhead { display: flex; align-items: end; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-6); flex-wrap: wrap; }
+
+/* A page fades in on entry. Short, so nobody waits for it. */
+.s-page { animation: s-page-in var(--s-dur-base) var(--s-ease-out) both; }
+@keyframes s-page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .shop *, .shop *::before, .shop *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

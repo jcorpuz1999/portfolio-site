@@ -3,7 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Ban, Copy, Ellipsis, FileText, Mail, MapPin, Package, Printer, Receipt, Truck, Undo2, CreditCard } from 'lucide-react';
 import { useStore } from '../useStore';
 import { ActionMenu, Avatar, Button, Card, ConfirmDialog, EmptyState, Modal, StatusPill } from '../ui';
-import { NEXT_STATUS, STATUS_LABEL, productImage } from '../data';
+import Photo from '../../Photo';
+import { NEXT_STATUS, STATUS_LABEL } from '../data';
 import { fmtDate, fmtDateTime, peso } from '../format';
 import { downloadCSV } from '../download';
 import { copyText } from '../clipboard';
@@ -168,7 +169,7 @@ export default function OrderDetailPage() {
                     <tr key={l.productId}>
                       <td>
                         <div className="a-prod">
-                          <img src={productImage(l.img)} alt="" width={44} height={44} />
+                          <Photo name={l.img} w={88} alt="" width={44} height={44} />
                           <div><Link className="a-link" to={`${to('/products')}?q=${encodeURIComponent(l.name)}`}>{l.name}</Link><span className="a-muted">{l.variant}</span></div>
                         </div>
                       </td>

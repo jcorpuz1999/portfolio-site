@@ -9,7 +9,8 @@ import { BarList, ChartCard, StatTile, TimeChart } from '../charts';
 import { formatters } from '../chartUtils';
 import { Button, Card, PageHeader, StatusPill } from '../ui';
 import { inRange, kpis, series, statusCounts, topProducts } from '../analytics';
-import { NOW, productImage, STATUSES, STATUS_LABEL } from '../data';
+import Photo from '../../Photo';
+import { NOW, STATUSES, STATUS_LABEL } from '../data';
 import { fmtDay, num, peso, pesoCompact, productLabel, relative } from '../format';
 import { downloadCSV } from '../download';
 import { rowProps } from '../rowProps';
@@ -34,7 +35,7 @@ export default function DashboardPage() {
     .sort((a, b) => b.value - a.value);
 
   const products = topProducts(scoped, 6).map(p => ({
-    key: `${p.name}${p.variant}`, label: p.name, sub: p.variant, thumb: productImage(p.img), value: p.revenue,
+    key: `${p.name}${p.variant}`, label: p.name, sub: p.variant, thumb: p.img, value: p.revenue,
     extra: `${num(p.units)} sold`, to: `${to('/products')}?q=${encodeURIComponent(p.name)}`,
   }));
 
@@ -158,7 +159,7 @@ export default function DashboardPage() {
           <ul className="a-stocklist">
             {low.map(p => (
               <li key={p.id}>
-                <img src={productImage(p.img)} alt="" width={40} height={40} />
+                <Photo name={p.img} w={80} alt="" width={40} height={40} />
                 <div>
                   <Link to={`${to('/products')}?q=${encodeURIComponent(p.name)}`} className="a-link">{productLabel(p)}</Link>
                   <span className="a-muted">{p.sku}</span>

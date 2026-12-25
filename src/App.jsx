@@ -9,6 +9,7 @@ import PortfolioPage from './pages/PortfolioPage';
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
 const EmailDemoPage = lazy(() => import('./pages/EmailDemoPage'));
 const AdminApp = lazy(() => import('./demos/admin/AdminApp'));
+const ShopApp = lazy(() => import('./demos/shop/ShopApp'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -41,6 +42,7 @@ export default function App() {
               <Route path="projects/email" element={<EmailDemoPage />} />
             </Route>
             <Route path="projects/admin/*" element={<AdminApp />} />
+            <Route path="projects/shop/*" element={<ShopApp />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
