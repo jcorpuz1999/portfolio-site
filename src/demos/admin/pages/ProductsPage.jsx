@@ -4,15 +4,16 @@ import { Copy, Download, Ellipsis, Pencil, Plus, Search, Trash2, TriangleAlert, 
 import { useStore } from '../useStore';
 import RestockModal from '../RestockModal';
 import { ActionMenu, Badge, Button, ConfirmDialog, Drawer, EmptyState, Field, PageHeader, Pagination, SortHead, Switch, Tabs } from '../ui';
-import { CATEGORIES, productImage } from '../data';
+import Photo from '../../Photo';
+import { CATEGORIES } from '../data';
 import { peso, plural, productLabel } from '../format';
 import { exportProducts } from '../exports';
 
 const PER_PAGE = 10;
 const IMAGES = [
-  ['mug-sage', 'Mugs, sage'], ['mug-clay', 'Mugs, clay'], ['throw-oat', 'Throw, oat'], ['throw-ink', 'Throw, ink'],
+  ['mug-sage', 'Mugs, sage'], ['mug-clay', 'Mugs, clay'], ['throw-oat', 'Throw, oat'], ['throw-stone', 'Throw, stone'],
   ['napkins-sage', 'Napkins'], ['candle-pandan', 'Candle, pandan'], ['candle-cedar', 'Candle, cedar'], ['candle-calamansi', 'Candle, calamansi'],
-  ['planter-slate', 'Planter, slate'], ['planter-sand', 'Planter, sand'], ['basket-natural', 'Basket, natural'], ['basket-charcoal', 'Basket, charcoal'],
+  ['planter-slate', 'Planter, slate'], ['planter-chalk', 'Planter, chalk'], ['basket-natural', 'Basket, natural'], ['basket-charcoal', 'Basket, charcoal'],
 ];
 
 const empty = { name: '', variant: '', category: 'Home', sku: '', price: '', stock: '0', description: '', status: 'active', img: 'basket-natural' };
@@ -49,7 +50,7 @@ function ProductDrawer({ product, onClose }) {
     >
       <div className="a-form">
         <div className="a-imagepick">
-          <img src={productImage(form.img)} alt="" width={96} height={96} />
+          <Photo name={form.img} w={192} alt="" width={96} height={96} />
           <Field label="Picture">
             {id => <select id={id} className="a-select" value={form.img} onChange={e => set({ img: e.target.value })}>{IMAGES.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>}
           </Field>
@@ -169,7 +170,7 @@ export default function ProductsPage() {
                   <tr key={p.id}>
                     <td>
                       <div className="a-prod">
-                        <img src={productImage(p.img)} alt="" width={44} height={44} />
+                        <Photo name={p.img} w={88} alt="" width={44} height={44} />
                         <div><button type="button" className="a-link a-linkbtn--plain" onClick={() => setEditing(p)}>{p.name}</button><span className="a-muted">{p.variant}</span></div>
                       </div>
                     </td>

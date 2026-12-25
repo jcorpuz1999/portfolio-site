@@ -1,14 +1,19 @@
 import { seed, seedTeam, seedSettings, seedNotifications, NEXT_STATUS, STATUS_LABEL, priceOrder, buildTimeline, dayKey } from './data';
+import { shopOrders } from '../bridge';
 
-export const initialState = () => ({
-  ...seed(),
-  team: seedTeam(),
-  settings: seedSettings(),
-  notifications: seedNotifications(),
-  toasts: [],
-  authed: true,
-  banner: true,
-});
+// Orders placed in the storefront during this visit are replayed on top of the seed data.
+export const initialState = () => shopOrders().reduce(
+  (state, o) => reducer(state, { type: 'order/create', channel: 'Website', ...o }),
+  {
+    ...seed(),
+    team: seedTeam(),
+    settings: seedSettings(),
+    notifications: seedNotifications(),
+    toasts: [],
+    authed: true,
+    banner: true,
+  },
+);
 
 const STEP = {
   packing: ['Packing started', 'Items are being picked and wrapped'],
@@ -64,14 +69,16 @@ export function reducer(state, a) {
       return patchOrder(state, a.id, o => ({ ...o, notes: [{ at: a.at, text: a.text, by: 'Demo Admin' }, ...o.notes] }));
 
     case 'order/create': {
-      const no = Math.max(...state.orders.map(o => o.no)) + 1;
+      const no = a.no ?? Math.max(...state.orders.map(o => o.no)) + 1;
       let customers = state.customers;
       let customerId = a.customerId;
+      // An order from the storefront belongs to the customer with the same email, if there is one.
+      if (!customerId && a.customer.email) customerId = customers.find(c => c.email.toLowerCase() === a.customer.email.toLowerCase())?.id;
       if (!customerId) {
         customerId = `C-${1001 + customers.length}`;
         customers = [...customers, {
-          id: customerId, name: a.customer.name, email: a.customer.email, phone: '+63 900 000 0000',
-          city: a.customer.city, address: `${a.customer.city}, Philippines`, joinedTs: a.at, orders: 1,
+          id: customerId, name: a.customer.name, email: a.customer.email, phone: a.customer.phone || '+63 900 000 0000',
+          city: a.customer.city, address: a.customer.address || `${a.customer.city}, Philippines`, joinedTs: a.at, orders: 1,
         }];
       } else {
         customers = customers.map(c => (c.id === customerId ? { ...c, orders: c.orders + 1 } : c));
@@ -86,6 +93,12 @@ export function reducer(state, a) {
         tracking: `AL${String(no * 7919).slice(0, 9)}PH`, notes: [],
         ...priceOrder(lines, a.code),
       };
+      // The storefront can charge for faster delivery; keep its total.
+      if (a.shipping != null) {
+        order.shipping = a.shipping;
+        order.total = order.subtotal - order.discount + a.shipping;
+        order.vat = Math.round((order.total * 12 / 112) * 100) / 100;
+      }
       order.timeline = buildTimeline(order, a.at);
       const sold = Object.fromEntries(a.lines.map(l => [l.productId, l.qty]));
       return {
