@@ -17,16 +17,20 @@ function numeric(text) {
  * 100ms after the one to its right, like an odometer. Only transform animates.
  * Screen readers get the plain text.
  */
-export default function RollingText({ value, className = '' }) {
+export default function RollingText({ value, className = '', onLoad = false }) {
   const text = String(value);
   const root = useRef(null);
   const previous = useRef(text);
+  const intro = useRef(onLoad);
 
   useEffect(() => {
-    const before = previous.current;
+    /* With onLoad, the first run counts up from zero: every digit does a full turn first. */
+    const first = intro.current;
+    intro.current = false;
+    const before = first ? text.replace(/\d/g, '0') : previous.current;
     previous.current = text;
     const el = root.current;
-    if (before === text || !el || reducedMotion()) return;
+    if ((!first && before === text) || !el || reducedMotion()) return;
 
     const up = numeric(text) >= numeric(before);
     const was = [...before];
@@ -36,11 +40,12 @@ export default function RollingText({ value, className = '' }) {
       const fromRight = Number(slot.dataset.slot);
       const oldCh = was[was.length - 1 - fromRight];
       const newCh = now[now.length - 1 - fromRight];
-      if (oldCh === undefined || !isDigit(oldCh) || !isDigit(newCh) || oldCh === newCh) return;
+      if (oldCh === undefined || !isDigit(oldCh) || !isDigit(newCh) || (!first && oldCh === newCh)) return;
 
       const d0 = Number(oldCh);
       const d1 = Number(newCh);
-      const steps = up ? (d1 - d0 + 10) % 10 : -((d0 - d1 + 10) % 10);
+      let steps = up ? (d1 - d0 + 10) % 10 : -((d0 - d1 + 10) % 10);
+      if (first) steps = 10 + d1;
       const strip = slot.firstElementChild;
       const row = slot.offsetHeight;
 
@@ -55,7 +60,7 @@ export default function RollingText({ value, className = '' }) {
       strip.animate(
         { transform: [`translateY(${from}px)`, `translateY(${-(10 + d0 + steps) * row}px)`] },
         {
-          duration: ROLL.durationMs,
+          duration: first ? ROLL.durationMs * 2 : ROLL.durationMs,
           delay: fromRight * ROLL.staggerMs,
           easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
           fill: 'backwards',

@@ -29,7 +29,7 @@ const PRINCIPLES = [
 ];
 
 const MICRO = [
-  ['Add to cart', 'Click the button', 'Spins briefly, turns into a green “Added”, the photo flies to the cart icon, the cart count ticks up and a toast offers “View cart”.', 'Confirms the action and shows where the item went.'],
+  ['Add to cart', 'Click the button', 'Spins briefly, turns into a green “Added”, the photo jumps into the cart icon, the cart count ticks up as it lands and a toast offers “View cart”.', 'Confirms the action and shows where the item went.'],
   ['Wishlist heart', 'Click the heart', 'Fills and pops once, and a toast says what changed.', 'A toggle that shows its state at a glance.'],
   ['Quantity stepper', 'Click plus or minus', 'The number ticks, minus stops at 1 and plus stops at the stock limit, with a tooltip saying why.', 'Prevents errors instead of reporting them.'],
   ['Remove from cart', 'Click Remove', 'The line goes and a toast offers Undo for several seconds.', 'Lets people recover from a slip.'],

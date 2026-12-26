@@ -116,26 +116,10 @@
 .case--grid .case__stack { align-self: start; }
 
 /* ---------- live demos ---------- */
-.demos { margin-top: var(--sp-9); }
-
-.demos__title {
-  max-width: 24ch;
-  font-size: var(--fs-xl);
-  color: var(--display);
-}
-
-.demos__lead {
-  max-width: 62ch;
-  margin-top: var(--sp-3);
-  font-size: var(--fs-md);
-  color: var(--text-2);
-}
-
 .demo-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--col-gap);
-  margin-top: var(--sp-6);
 }
 
 .demo {

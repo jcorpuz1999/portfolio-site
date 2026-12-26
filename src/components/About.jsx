@@ -1,38 +1,57 @@
-import { details, education } from '../data/portfolio';
+import { about, certifications, education, work } from '../data/portfolio';
+import Section from './Section';
 import { Reveal, RevealItem } from './Reveal';
 import './About.css';
 
-export default function About() {
+function Rows({ heading, className, items }) {
   return (
-    <section id="about" className="page about">
-      <div className="about__grid">
-        <Reveal>
-          <RevealItem><h2 className="page__title">More about me</h2></RevealItem>
-          <RevealItem className="panel about__details">
-            <dl>
-              {details.map(item => (
-                <div key={item.label} className="about__row">
-                  <dt>{item.label}</dt>
-                  <dd>{item.href ? <a href={item.href}>{item.value}</a> : item.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </RevealItem>
-        </Reveal>
+    <RevealItem as="div" className={className}>
+      <h3 className="creds__heading">{heading}</h3>
+      <ul>
+        {items.map(item => (
+          <li key={item.title} className="cert">
+            <div>
+              <p className="cert__title">{item.title}</p>
+              <p className="cert__meta">{item.meta}</p>
+            </div>
+            {item.url && (
+              <a className="link cert__link" href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`View certificate: ${item.title}`}>
+                View certificate
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </RevealItem>
+  );
+}
 
-        <Reveal>
-          <RevealItem><h2 className="page__title">Education</h2></RevealItem>
-          {education.map(item => (
-            <RevealItem key={item.school} className="panel about__school">
-              <div className="about__school-top">
-                <span>{item.level}</span>
-                <span>{item.period}</span>
-              </div>
-              <h3>{item.school}</h3>
-            </RevealItem>
-          ))}
-        </Reveal>
-      </div>
-    </section>
+export default function About() {
+  const { toolkit } = about;
+  const courses = certifications.map(c => ({ title: c.title, meta: `${c.provider} · ${c.year}`, url: c.url }));
+  const schools = education.map(e => ({ title: e.school, meta: `${e.level} · ${e.period}` }));
+  const jobs = [{ title: work.role, meta: `${work.company} · ${work.duration}` }];
+
+  return (
+    <Section id="about" title={about.title} lead={about.lead}>
+      <Reveal className="toolkit__groups" amount={0.05}>
+        {toolkit.groups.map(group => (
+          <RevealItem as="div" key={group.name}>
+            <h3 className="toolkit__name">{group.name}</h3>
+            <ul className="chips">
+              {group.items.map(name => <li key={name} className="chip">{name}</li>)}
+            </ul>
+          </RevealItem>
+        ))}
+      </Reveal>
+
+      <Reveal className="grid creds" amount={0.1}>
+        <Rows heading="Courses" className="creds__certs" items={courses} />
+        <div className="creds__side">
+          <Rows heading="Experience" items={jobs} />
+          <Rows heading="Education" items={schools} />
+        </div>
+      </Reveal>
+    </Section>
   );
 }

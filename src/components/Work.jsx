@@ -1,8 +1,6 @@
 import { useCallback, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Link } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
-import { projects } from '../data/projects';
 import { work } from '../data/portfolio';
 import Section from './Section';
 import Lightbox from './Lightbox';
@@ -35,8 +33,8 @@ function Featured({ item, onOpen }) {
         <p className="case__meta">{item.scale} · {item.period}</p>
         <h3 id={`case-${item.id}`} className="case__name">{item.name}</h3>
         <p className="case__did">{item.did}</p>
-        <p className="case__label">What the business got</p>
-        <Gets items={item.gets} />
+        <p className="case__label">Highlights</p>
+        <Gets items={item.highlights} />
         <Stack items={item.stack} />
       </div>
 
@@ -72,46 +70,11 @@ function Case({ item }) {
       </header>
       <p className="case__did">{item.did}</p>
       <div className="case__got">
-        <p className="case__label">What the business got</p>
-        <Gets items={item.gets} />
+        <p className="case__label">Highlights</p>
+        <Gets items={item.highlights} />
       </div>
       <Stack items={item.stack} />
     </RevealItem>
-  );
-}
-
-function Demos() {
-  const { demos } = work;
-  const order = Object.keys(demos.pitches);
-  const items = order.map(id => projects.find(p => p.id === id)).filter(Boolean);
-
-  return (
-    <div className="demos">
-      <Reveal className="demos__head">
-        <RevealItem as="h3" className="demos__title">{demos.title}</RevealItem>
-        <RevealItem as="p" className="demos__lead">{demos.lead}</RevealItem>
-      </Reveal>
-
-      <Reveal className="demo-grid" amount={0.05}>
-        {items.map(project => (
-          <RevealItem as="article" key={project.id} className="demo panel lift" aria-labelledby={`demo-${project.id}`}>
-            <Link to={project.to} className="demo__media" tabIndex={-1} aria-hidden="true">
-              <img src={project.thumb} alt="" loading="lazy" decoding="async" />
-              <span className="demo__kind chip">{project.kind}</span>
-            </Link>
-            <h4 id={`demo-${project.id}`} className="demo__title">{project.title}</h4>
-            <p className="demo__pitch">{demos.pitches[project.id]}</p>
-            <div className="demo__action">
-              <Link className="btn btn--solid" to={project.to}>Open live demo</Link>
-            </div>
-          </RevealItem>
-        ))}
-      </Reveal>
-
-      <p className="demos__more">
-        <Link className="link" to="/projects">See every template and side project</Link>
-      </p>
-    </div>
   );
 }
 
@@ -135,8 +98,6 @@ export default function Work() {
         <Featured item={featured} onOpen={onOpen} />
         {rest.map(item => <Case key={item.id} item={item} />)}
       </Reveal>
-
-      <Demos />
 
       {createPortal(
         <AnimatePresence>

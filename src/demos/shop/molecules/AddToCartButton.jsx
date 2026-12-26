@@ -31,11 +31,13 @@ export default function AddToCartButton({ product, variant, qty = 1, getFlyEl, s
     setPhase('adding');
     timers.current.push(setTimeout(() => {
       const n = Math.min(qty, room);
-      shop.add(variant.sku, n);
-      flyToCart(getFlyEl?.(), ui.getCartIcon(), bestSrc(variant.img, 160));
-      toast(`${n > 1 ? `${n} × ` : ''}${product.name} added to your cart`, { action: { label: 'View cart', run: onViewCart || ui.openCart } });
-      setPhase('added');
-      timers.current.push(setTimeout(() => setPhase('idle'), 1600));
+      /* The cart and the message update when the photo lands. */
+      flyToCart(getFlyEl?.(), ui.getCartIcon(), bestSrc(variant.img, 160), () => {
+        shop.add(variant.sku, n);
+        toast(`${n > 1 ? `${n} × ` : ''}${product.name} added to your cart`, { action: { label: 'View cart', run: onViewCart || ui.openCart } });
+        setPhase('added');
+        timers.current.push(setTimeout(() => setPhase('idle'), 1600));
+      });
     }, 220));
   };
 

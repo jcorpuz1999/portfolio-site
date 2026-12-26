@@ -1,9 +1,8 @@
 export const nodes = [
   { id: 'home', label: 'Overview', icon: 'user', sub: null },
-  { id: 'value', label: 'How I grow your profit', icon: 'trend', sub: null },
-  { id: 'work', label: 'Proof', icon: 'timeline', sub: null },
-  { id: 'process', label: 'How we work', icon: 'steps', sub: null },
-  { id: 'credentials', label: 'Credentials', icon: 'award', sub: null },
+  { id: 'work', label: 'Selected work', icon: 'timeline', sub: null },
+  { id: 'playground', label: 'Live projects', icon: 'code', sub: null },
+  { id: 'about', label: 'About', icon: 'award', sub: null },
   { id: 'contact', label: 'Contact', icon: 'mail', sub: null },
 ];
 

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
+import download from 'react-useanimations/lib/download';
 import { availability, hero } from '../data/portfolio';
-import { mailtoHref } from '../lib/mailto';
+import AnimLink from './AnimLink';
 import { scrollToId } from '../lib/stops';
 import NextLine from './NextLine';
 import './Home.css';
@@ -51,13 +52,13 @@ export default function Home() {
             <motion.p className="hero__lead" variants={rise}>{hero.lead}</motion.p>
 
             <motion.div className="btn-row hero__actions" variants={rise}>
-              <a className="btn btn--solid" href={mailtoHref(hero.primary)}>{hero.primary.label}</a>
-              <a className="btn" href={`#${hero.secondary.to}`} onClick={go(hero.secondary.to)}>
-                {hero.secondary.label}
+              <a className="btn btn--solid" href={`#${hero.primary.to}`} onClick={go(hero.primary.to)}>
+                {hero.primary.label}
               </a>
+              <AnimLink className="btn" icon={download} interaction="hover" href={hero.secondary.url} target="_blank" rel="noopener noreferrer">
+                {hero.secondary.label}
+              </AnimLink>
             </motion.div>
-
-            <motion.p className="hero__reply" variants={rise}>{availability.reply}</motion.p>
           </div>
 
           <motion.dl className="ledger" variants={rise}>
@@ -70,7 +71,7 @@ export default function Home() {
           </motion.dl>
         </motion.div>
 
-        <NextLine to="value" label="Scroll to how I grow your profit" />
+        <NextLine to="work" label="Scroll to my work" />
       </div>
     </section>
   );

@@ -1,0 +1,3 @@
+/* The check inside the download icon is cut out of the button's own background. */
+.btn { --ua-knockout: var(--panel); }
+.btn [data-useanimations] { flex: none; margin-right: var(--sp-2); }
