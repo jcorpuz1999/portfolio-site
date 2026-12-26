@@ -1,0 +1,58 @@
+/*
+ * The pull-to-refresh chip. --ptr-y is how far it has been pulled (px), --ptr-p is 0 to 1 toward
+ * the point where letting go refreshes. The chip is 44px tall and sits 52px above the top edge at
+ * rest, so at y = 0 it is out of sight. While you drag it follows your finger with no easing;
+ * letting go moves it with the same 350ms ease-out as every expand.
+ *
+ * Colours come from --ptr-* so the portfolio, the shop and the admin each keep their own look.
+ */
+.ptr {
+  --ptr-size: 44px;
+  position: fixed;
+  z-index: 400;
+  top: env(safe-area-inset-top, 0px);
+  left: 50%;
+  translate: -50% calc(var(--ptr-y) - var(--ptr-size) - 8px);
+  transition: translate var(--dur-expand) var(--ease-expand);
+  pointer-events: none;
+}
+
+.ptr[data-dragging='true'] { transition: none; }
+
+.ptr__chip {
+  width: var(--ptr-size);
+  height: var(--ptr-size);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ptr-fg, var(--display));
+  background: var(--ptr-bg, var(--bg-raised));
+  border: 1.5px solid var(--ptr-line, var(--line-strong));
+  box-shadow: var(--ptr-shadow, var(--sh-2));
+  opacity: clamp(0, calc(var(--ptr-p) * 1.8), 1);
+  scale: calc(0.6 + var(--ptr-p) * 0.4);
+}
+
+.ptr[data-phase='refreshing'] .ptr__chip,
+.ptr[data-phase='done'] .ptr__chip {
+  opacity: 1;
+  scale: 1;
+  transition: opacity var(--dur-2) var(--ease-out), scale var(--dur-expand) var(--ease-expand);
+}
+
+/* Turns over once you have pulled far enough. */
+.ptr__arrow {
+  rotate: calc(var(--ptr-p) * 180deg);
+  transition: rotate var(--dur-1) var(--ease-out);
+}
+
+.ptr[data-phase='ready'] .ptr__arrow { rotate: 180deg; }
+
+.ptr__spin { animation: ptr-spin 800ms linear infinite; }
+
+@keyframes ptr-spin { to { rotate: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ptr, .ptr__chip, .ptr__arrow { transition: none; }
+  .ptr__spin { animation: none; }
+}

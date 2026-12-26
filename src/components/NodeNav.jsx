@@ -11,15 +11,21 @@ function useScrollStops() {
 
   useEffect(() => {
     let frame = 0;
+    let tops = [];
+    let max = 0;
 
-    const update = () => {
-      frame = 0;
-      const tops = stops.map(s => {
+    // Section positions are measured when the layout changes, not on every scroll frame.
+    const measure = () => {
+      tops = stops.map(s => {
         const el = document.getElementById(s.id);
         return el ? el.getBoundingClientRect().top + window.scrollY : 0;
       });
+      max = document.documentElement.scrollHeight - window.innerHeight;
+    };
+
+    const update = () => {
+      frame = 0;
       const y = window.scrollY;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
       const points = tops.map(t => Math.min(t, max));
 
       let i = 0;
@@ -43,15 +49,20 @@ function useScrollStops() {
       if (!frame) frame = requestAnimationFrame(update);
     };
 
-    update();
+    const remeasure = () => {
+      measure();
+      schedule();
+    };
+
+    remeasure();
     window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    const observer = new ResizeObserver(schedule);
+    window.addEventListener('resize', remeasure);
+    const observer = new ResizeObserver(remeasure);
     observer.observe(document.body);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
+      window.removeEventListener('resize', remeasure);
       observer.disconnect();
     };
   }, [raw]);

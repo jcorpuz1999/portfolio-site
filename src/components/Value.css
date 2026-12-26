@@ -1,0 +1,252 @@
+/* One card per lever, full width. The top row always shows the question and the number;
+   the detail opens under it (350ms, ease out). Every card uses the same three columns. */
+.levers {
+  display: grid;
+  gap: var(--col-gap);
+}
+
+.lever { padding: var(--sp-6); }
+
+.lever__top {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) auto;
+  align-items: start;
+  column-gap: var(--col-gap);
+}
+
+.lever__gain {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-strong);
+  color: var(--text-2);
+}
+
+.lever__title {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-lg);
+  color: var(--text);
+}
+
+/* The one number per card that matters, as a solid block of the highlight colour. */
+.lever__stat {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--sp-4);
+}
+
+.lever__fig {
+  min-width: 3.4em;
+  padding: 0.08em 0.4em 0.12em;
+  border-radius: var(--r-md);
+  background: var(--mark);
+  color: var(--on-mark);
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  font-variant-numeric: lining-nums;
+  box-shadow: var(--sh-1);
+}
+
+.lever__src {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+.lever__toggle { align-self: center; }
+
+.lever__chevron {
+  transition: rotate var(--dur-expand) var(--ease-expand);
+}
+
+.lever__toggle[aria-expanded='true'] .lever__chevron { rotate: 180deg; }
+
+.lever__more {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-5);
+  border-top: 1.5px solid var(--line);
+}
+
+.lever__label {
+  margin-bottom: var(--sp-3);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-strong);
+  letter-spacing: 0;
+  color: var(--text-2);
+}
+
+@media (max-width: 1023px) {
+  .lever__top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: var(--sp-5); }
+  .lever__toggle { grid-column: 1 / -1; justify-self: start; }
+  .lever__more { grid-template-columns: minmax(0, 1fr); row-gap: var(--sp-5); }
+}
+
+@media (max-width: 699px) {
+  .lever { padding: var(--sp-5); }
+  .lever__top { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- profit calculator ---------- */
+.calc {
+  margin-top: var(--sp-8);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--sp-7);
+  padding: var(--sp-7);
+}
+
+.calc__title {
+  font-size: var(--fs-xl);
+  color: var(--display);
+}
+
+.calc__lead {
+  max-width: 48ch;
+  margin-top: var(--sp-3);
+  color: var(--text-2);
+}
+
+.calc__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-5) var(--col-gap);
+  margin-top: var(--sp-6);
+}
+
+.field { display: block; min-width: 0; }
+.field--wide { grid-column: 1 / -1; }
+
+.field__label {
+  display: block;
+  margin-bottom: var(--sp-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-strong);
+}
+
+.field__control {
+  display: flex;
+  align-items: stretch;
+  gap: var(--sp-2);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 var(--sp-4);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--bg-sunk);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-ui);
+  font-variant-numeric: tabular-nums;
+  transition: border-color var(--dur-2);
+}
+
+.input:hover { border-color: var(--text); }
+select.input { flex: none; width: 5.5rem; padding-inline: var(--sp-3); cursor: pointer; }
+
+.range {
+  color: var(--text);
+  width: 100%;
+  min-height: 52px;
+  accent-color: var(--mark);
+  cursor: pointer;
+}
+
+.field__value {
+  display: inline-block;
+  margin-left: var(--sp-2);
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-sm);
+  background: var(--mark);
+  color: var(--on-mark);
+  font-weight: var(--fw-strong);
+}
+
+.calc__out {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--sp-6);
+  border-radius: var(--r-lg);
+  background: var(--bg-sunk);
+  border: 1.5px solid var(--line);
+}
+
+.calc__big {
+  align-self: flex-start;
+  padding: 0.04em 0.3em 0.1em;
+  border-radius: var(--r-md);
+  background: var(--mark);
+  color: var(--on-mark);
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: lining-nums;
+  box-shadow: var(--sh-2);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.calc__cap {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-strong);
+}
+
+.calc__facts {
+  margin-top: var(--sp-5);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--col-gap);
+}
+
+.calc__facts div {
+  padding-top: var(--sp-3);
+  border-top: 1.5px solid var(--line-strong);
+}
+
+.calc__facts dt {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+.calc__facts dd {
+  margin-top: var(--sp-1);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.calc__wait {
+  margin-top: var(--sp-5);
+  font-weight: var(--fw-strong);
+}
+
+.calc__note {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+@media (max-width: 1023px) {
+  .calc { grid-template-columns: minmax(0, 1fr); padding: var(--sp-6); gap: var(--sp-6); }
+}
+
+@media (max-width: 599px) {
+  .calc { padding: var(--sp-5); }
+  .calc__fields { grid-template-columns: minmax(0, 1fr); }
+  .calc__out { padding: var(--sp-5); }
+}

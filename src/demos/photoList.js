@@ -57,9 +57,14 @@ export const PHOTOS = {
   /* The charcoal basket is the natural photo, darkened, until it has a photo of its own. */
   'basket-charcoal': { alias: 'basket-natural', tone: 'grayscale(1) brightness(0.5) contrast(1.15)' },
 
-  /* Room scenes, for the hero, the "In a room" view and the story band. */
+  /* Room scenes, for the hero, the "In a room" view and the story band. Each product has its own
+   (see ROOM_FOR in photos.js); the throw uses room-living, the cedar candle room-candles. */
   'room-living': ph('photo-1759722666324-864e47166a1e', 'Costa Live', 'vendedorescostalive', '4UEEOLU_AEA'),
   'room-candles': ph('photo-1791083046386-409d735a96e0', 'Ahmet Yüksek', 'ahmetyuksek', 'AoWV295_E7w'),
   'room-basket': ph('photo-1645542554266-b275c100103c', 'olimpia campean', 'olimpiaborodiunsplash', 'xPX4aD8kKQg'),
   'room-shelf': ph('photo-1611651625032-153048f0da00', 'Joran Quinten', 'joranquinten', 'Ugf8v3hePXM'),
+  'room-mug': ph('photo-1662038271111-5b1c0b4157e8', 'Aimee Giles', 'aim52', 'u1QfqxhsrXQ'),
+  'room-table': ph('photo-1788529933261-06dda639e214', 'Clay Banks', 'claybanks', 'UQwpRxPY80I'),
+  'room-pandan': ph('photo-1680268608638-f8e1fc25e2cb', 'Alan Alves', 'alanalves', 'aCXn5v6CueQ'),
+  'room-calamansi': ph('photo-1752436125009-88b3a08c96ca', 'Alexandr Popadin', 'irrabagon', '1mGCO9dqbvI'),
 };

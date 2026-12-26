@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { useShop } from '../hooks';
+import { useMedia, useShop } from '../hooks';
+import Expand from '../../../components/Expand';
 import { peso } from '../../admin/format';
 import ProductImage from '../atoms/ProductImage';
 import PromoForm from '../molecules/PromoForm';
@@ -11,12 +12,14 @@ export default function OrderSummary({ method, shippingNote }) {
   const shop = useShop();
   const totals = shop.totals(method);
   const [open, setOpen] = useState(false);
+  const small = useMedia('(max-width: 960px)');
   return (
     <aside className={`s-summary${open ? ' is-open' : ''}`} aria-label="Order summary">
       <button type="button" className="s-summary__toggle" aria-expanded={open} onClick={() => setOpen(o => !o)}>
         <span>{open ? 'Hide' : 'Show'} order summary <ChevronDown size={16} aria-hidden="true" /></span>
         <strong>{peso(totals.total)}</strong>
       </button>
+      <Expand open={open || !small}>
       <div className="s-summary__body">
         <ul className="s-summary__items">
           {shop.items.map(i => (
@@ -30,6 +33,7 @@ export default function OrderSummary({ method, shippingNote }) {
         <PromoForm />
         <SummaryRows totals={totals} promo={shop.promo} shippingNote={shippingNote} />
       </div>
+      </Expand>
     </aside>
   );
 }

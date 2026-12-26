@@ -1,0 +1,38 @@
+/* Circle: 0 to 250ms. Tick: 250 to 470ms. Both ease out. */
+.success { flex: none; overflow: visible; }
+
+.success__ring,
+.success__mark {
+  fill: none;
+  stroke: currentColor;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: both;
+}
+
+.success__ring {
+  stroke-width: 4;
+  animation-name: success-draw;
+  animation-duration: var(--dur-tick-circle);
+}
+
+.success__mark {
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation-name: success-draw;
+  animation-duration: calc(var(--dur-tick) - var(--dur-tick-circle));
+  animation-delay: var(--dur-tick-circle);
+}
+
+@keyframes success-draw {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .success__ring,
+  .success__mark { animation: none; stroke-dashoffset: 0; opacity: 1; }
+}

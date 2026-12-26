@@ -2,10 +2,12 @@ import { Link } from 'react-router-dom';
 import { Reveal, RevealItem } from '../components/Reveal';
 import SubHeader from '../components/SubHeader';
 import { projects } from '../data/projects';
+import { usePageTitle } from '../lib/usePageTitle';
 import '../components/SubHeader.css';
 import './ProjectsPage.css';
 
 export default function ProjectsPage() {
+  usePageTitle('Templates and side projects | Jeremiah Corpuz');
   return (
     <main className="sub">
       <SubHeader backTo="/" backLabel="Portfolio" title="Templates & side projects">

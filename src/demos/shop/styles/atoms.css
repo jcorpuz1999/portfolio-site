@@ -7,7 +7,6 @@
   cursor: pointer; position: relative; user-select: none;
   transition: background var(--s-dur-fast) var(--s-ease-io), color var(--s-dur-fast) var(--s-ease-io), border-color var(--s-dur-fast) var(--s-ease-io), transform var(--s-dur-fast) var(--s-ease-out), box-shadow var(--s-dur-fast) var(--s-ease-io);
 }
-.s-btn:active:not(:disabled) { transform: scale(0.975); }
 .s-btn:disabled, .s-btn[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; }
 .s-btn--primary { background: var(--s-brand); color: var(--s-on-brand); }
 .s-btn--primary:hover:not(:disabled) { background: var(--s-brand-hover); }
@@ -33,7 +32,6 @@
   transition: background var(--s-dur-fast) var(--s-ease-io), transform var(--s-dur-fast) var(--s-ease-out);
 }
 .s-iconbtn:hover { background: var(--s-tint); }
-.s-iconbtn:active { transform: scale(0.94); }
 .s-iconbtn--bordered { border: 1.5px solid var(--s-line); background: var(--s-surface); }
 
 /* ---------- Spinner, skeleton ---------- */

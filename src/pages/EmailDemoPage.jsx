@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SubHeader from '../components/SubHeader';
+import { usePageTitle } from '../lib/usePageTitle';
 import '../components/SubHeader.css';
 import './EmailDemoPage.css';
 
@@ -63,6 +64,7 @@ function setEmailDark(doc, dark) {
 }
 
 export default function EmailDemoPage() {
+  usePageTitle('Order confirmation email demo | Jeremiah Corpuz');
   const frameRef = useRef(null);
   const observerRef = useRef(null);
   const copyTimer = useRef(0);

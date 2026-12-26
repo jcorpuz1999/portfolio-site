@@ -1,0 +1,22 @@
+/* Animating the row track from 0fr to 1fr is how a height of "auto" gets a smooth transition. */
+.expand {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--dur-expand) var(--ease-expand),
+    opacity var(--dur-expand) var(--ease-expand);
+}
+
+.expand[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.expand__inner {
+  min-height: 0;
+  overflow: hidden;
+  /* room for focus rings of anything inside, which overflow:hidden would otherwise clip */
+  padding: 6px;
+  margin: -6px;
+}

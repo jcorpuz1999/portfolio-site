@@ -1,3 +1,4 @@
+import RollingText from '../../components/RollingText';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUp, ChartColumn, Table2 } from 'lucide-react';
@@ -445,10 +446,10 @@ export function StatTile({ label, value, delta, rows, valueKey, to, comparedTo }
   const body = (
     <>
       <span className="a-stat__label">{label}</span>
-      <span className="a-stat__value">{value}</span>
+      <span className="a-stat__value"><RollingText value={String(value)} /></span>
       <span className={`a-stat__delta a-stat__delta--${up ? 'up' : 'down'}`}>
         <Arrow size={14} aria-hidden="true" />
-        <b>{up ? '+' : '−'}{Math.abs(delta * 100).toFixed(1)}%</b>
+        <b><RollingText value={`${up ? '+' : '−'}${Math.abs(delta * 100).toFixed(1)}%`} /></b>
         <span>vs {comparedTo}</span>
       </span>
       <Sparkline values={rows.map(r => r[valueKey])} />

@@ -1,6 +1,7 @@
+import SuccessIcon from '../../components/SuccessIcon';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Info, X } from 'lucide-react';
+import { Info, X } from 'lucide-react';
 import { ShopContext, ToastContext, UiContext } from './contexts';
 import { MAX_QTY, initialState, reducer, save } from './store';
 import { getVariant } from './data';
@@ -22,7 +23,7 @@ function ToastHost({ toasts, dismiss }) {
             animate={{ opacity: 1, y: 0, transition: { duration: 0.24, ease: [0.2, 0.8, 0.2, 1] } }}
             exit={{ opacity: 0, y: 8, transition: { duration: 0.15, ease: [0.4, 0, 1, 1] } }}
           >
-            {t.tone === 'good' ? <Check size={16} aria-hidden="true" /> : <Info size={16} aria-hidden="true" />}
+            {t.tone === 'good' ? <SuccessIcon size={18} /> : <Info size={16} aria-hidden="true" />}
             <span className="s-toast__text">{t.text}</span>
             {t.action && (
               <button type="button" className="s-toast__action" onClick={() => { t.action.run(); dismiss(t.id); }}>

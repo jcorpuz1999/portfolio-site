@@ -1,21 +1,23 @@
 import NodeNav from '../components/NodeNav';
 import Home from '../components/Home';
-import About from '../components/About';
-import Skills from '../components/Skills';
-import Experience from '../components/Experience';
-import Certifications from '../components/Certifications';
+import Value from '../components/Value';
+import Work from '../components/Work';
+import Process from '../components/Process';
+import Credentials from '../components/Credentials';
 import Contact from '../components/Contact';
+import { usePageTitle } from '../lib/usePageTitle';
 
 export default function PortfolioPage() {
+  usePageTitle('Jeremiah Corpuz | Frontend engineer who grows your store\'s profit');
   return (
     <>
       <NodeNav />
-      <main className="pages">
+      <main id="main" className="pages" tabIndex={-1}>
         <Home />
-        <About />
-        <Skills />
-        <Experience />
-        <Certifications />
+        <Value />
+        <Work />
+        <Process />
+        <Credentials />
         <Contact />
       </main>
     </>

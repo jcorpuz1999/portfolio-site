@@ -1,0 +1,175 @@
+/*
+ * Design tokens for the portfolio.
+ *
+ * Rule 1: every shade inside a colour family keeps one hue.
+ *   dark   paper family hue 267 (navy)   ink family hue 95 (cream)
+ *   light  paper family hue 82 (cream)   ink family hue 276 (violet)
+ * Only lightness and chroma move, so nothing drifts toward grey, brown or pink.
+ *
+ * Rule 2: shadows are tinted with the surface's own hue, never black.
+ * Rule 3: gradients are eased (many stops on an ease-in-out curve) and mixed in oklab,
+ *         so they have no visible banding or muddy middle.
+ * Rule 4: text is never smaller than 15px or lighter than weight 400.
+ * Rule 5: every focusable thing shows the same focus ring.
+ */
+
+:root {
+  /* ---------- type ---------- */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --fs-sm: 0.9375rem;                                   /* 15px, the smallest text on the site */
+  --fs-base: 1.0625rem;                                 /* 17px */
+  --fs-md: 1.1875rem;
+  --fs-lg: 1.375rem;
+  --fs-xl: clamp(1.625rem, 1.2rem + 1.4vw, 2.125rem);
+  --fs-2xl: clamp(2rem, 1.3rem + 2.6vw, 3.25rem);
+  --fs-hero: clamp(2.5rem, 1.1rem + 5.2vw, 5rem);
+
+  --fw-body: 400;
+  --fw-ui: 500;
+  --fw-strong: 600;
+  --fw-display: 560;
+
+  --lh-body: 1.6;
+  --lh-tight: 1.12;
+
+  /* ---------- space (8-point grid) ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --sp-10: 128px;
+
+  --section-y: clamp(72px, 9vw, 120px);
+  --gutter: clamp(20px, 4vw, 48px);
+  --container: 1120px;
+  --col-gap: 24px;
+
+  /* ---------- shape ---------- */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+
+  /* ---------- motion: transform and opacity only, so it stays on the GPU ---------- */
+  --dur-1: 150ms;
+  --dur-2: 250ms;
+  --dur-3: 450ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /*
+   * Motion rules (also in src/lib/motion.js, which the scripts read):
+   *  - press: shrinks to 95%, then springs back
+   *  - expand: 350ms, ease-out, fast first then slow
+   *  - success icon: the circle draws, then the tick draws, 470ms in all
+   *  - changed numbers: each digit rolls, starting 100ms after the one beside it
+   *  - frame rate: never below 25 fps, 60 fps is normal, 120 fps where the screen allows
+   */
+  --press-scale: 0.95;
+  --dur-expand: 350ms;
+  --ease-expand: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-tick: 470ms;
+  --dur-tick-circle: 250ms;
+  --dur-roll: 650ms;
+  --roll-stagger: 100ms;
+}
+
+/* ==========================================
+   DARK  (default)
+   ========================================== */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* paper family, hue 267 */
+  --bg-sunk: oklch(0.236 0.04 267);
+  --bg: oklch(0.284 0.044 267);
+  --bg-raised: oklch(0.328 0.046 267);
+  --bg-raised-2: oklch(0.376 0.046 267);
+
+  /* ink family, hue 95 */
+  --text: oklch(0.893 0.026 95);
+  --text-2: oklch(0.79 0.026 95);
+  --text-3: oklch(0.7 0.024 95);
+  --display: var(--text);
+
+  /* highlight: the same ink hue at full chroma, so it stands out from the muted shades */
+  --mark: oklch(0.9 0.158 95);
+  --on-mark: oklch(0.25 0.05 267);
+  --cta: var(--mark);
+  --on-cta: var(--on-mark);
+  --focus: oklch(0.9 0.158 95);
+
+  --line: oklch(0.893 0.026 95 / 0.16);
+  --line-strong: oklch(0.893 0.026 95 / 0.38);
+  --signal: 225, 220, 201;
+
+  /* tinted shadow colour: deep navy of the paper hue */
+  --shadow-c: oklch(0.14 0.05 267);
+  --glow-c: oklch(0.52 0.13 267);
+}
+
+/* ==========================================
+   LIGHT
+   ========================================== */
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* paper family, hue 82 */
+  --bg-sunk: oklch(0.962 0.014 82);
+  --bg: oklch(0.986 0.01 82);
+  --bg-raised: oklch(0.972 0.014 82);
+  --bg-raised-2: oklch(0.946 0.02 82);
+
+  /* ink family, hue 276: body text is the dark shade, display text is your brand violet */
+  --text: oklch(0.4 0.2 276);
+  --text-2: oklch(0.47 0.19 276);
+  --text-3: oklch(0.52 0.19 276);
+  --display: oklch(0.598 0.2206 276);
+
+  /* highlight: the strongest shade of the ink hue, a solid violet block with paper-coloured text */
+  --mark: oklch(0.55 0.225 276);
+  --on-mark: oklch(0.99 0.008 82);
+  --cta: var(--mark);
+  --on-cta: var(--on-mark);
+  --focus: oklch(0.55 0.225 276);
+
+  --line: oklch(0.598 0.2206 276 / 0.18);
+  --line-strong: oklch(0.598 0.2206 276 / 0.42);
+  --signal: 99, 103, 255;
+
+  --shadow-c: oklch(0.4 0.17 276);
+  --glow-c: oklch(0.86 0.1 276);
+}
+
+:root {
+  --panel: color-mix(in oklab, var(--bg) 82%, transparent);
+
+  /* ---------- tinted, layered shadows ---------- */
+  --sh-1: 0 1px 2px color-mix(in oklab, var(--shadow-c) 22%, transparent),
+          0 2px 6px color-mix(in oklab, var(--shadow-c) 14%, transparent);
+  --sh-2: 0 2px 4px color-mix(in oklab, var(--shadow-c) 14%, transparent),
+          0 8px 16px color-mix(in oklab, var(--shadow-c) 16%, transparent),
+          0 18px 36px color-mix(in oklab, var(--shadow-c) 14%, transparent);
+  --sh-3: 0 4px 8px color-mix(in oklab, var(--shadow-c) 14%, transparent),
+          0 16px 32px color-mix(in oklab, var(--shadow-c) 18%, transparent),
+          0 36px 72px color-mix(in oklab, var(--shadow-c) 20%, transparent);
+
+  /* ---------- eased gradients (12 stops on an ease-in-out curve) ---------- */
+  --grad-fade-down: linear-gradient(in oklab to bottom, color-mix(in oklab, var(--bg) 100.0%, transparent) 0.0%, color-mix(in oklab, var(--bg) 99.7%, transparent) 9.1%, color-mix(in oklab, var(--bg) 97.6%, transparent) 18.2%, color-mix(in oklab, var(--bg) 91.9%, transparent) 27.3%, color-mix(in oklab, var(--bg) 80.8%, transparent) 36.4%, color-mix(in oklab, var(--bg) 62.4%, transparent) 45.5%, color-mix(in oklab, var(--bg) 37.6%, transparent) 54.5%, color-mix(in oklab, var(--bg) 19.2%, transparent) 63.6%, color-mix(in oklab, var(--bg) 8.1%, transparent) 72.7%, color-mix(in oklab, var(--bg) 2.4%, transparent) 81.8%, color-mix(in oklab, var(--bg) 0.3%, transparent) 90.9%, color-mix(in oklab, var(--bg) 0.0%, transparent) 100.0%);
+  --grad-fade-up: linear-gradient(in oklab to top, color-mix(in oklab, var(--bg) 100.0%, transparent) 0.0%, color-mix(in oklab, var(--bg) 99.7%, transparent) 9.1%, color-mix(in oklab, var(--bg) 97.6%, transparent) 18.2%, color-mix(in oklab, var(--bg) 91.9%, transparent) 27.3%, color-mix(in oklab, var(--bg) 80.8%, transparent) 36.4%, color-mix(in oklab, var(--bg) 62.4%, transparent) 45.5%, color-mix(in oklab, var(--bg) 37.6%, transparent) 54.5%, color-mix(in oklab, var(--bg) 19.2%, transparent) 63.6%, color-mix(in oklab, var(--bg) 8.1%, transparent) 72.7%, color-mix(in oklab, var(--bg) 2.4%, transparent) 81.8%, color-mix(in oklab, var(--bg) 0.3%, transparent) 90.9%, color-mix(in oklab, var(--bg) 0.0%, transparent) 100.0%);
+  --grad-scrim: linear-gradient(in oklab to top, color-mix(in oklab, var(--bg-sunk) 100.0%, transparent) 0.0%, color-mix(in oklab, var(--bg-sunk) 99.7%, transparent) 9.1%, color-mix(in oklab, var(--bg-sunk) 97.6%, transparent) 18.2%, color-mix(in oklab, var(--bg-sunk) 91.9%, transparent) 27.3%, color-mix(in oklab, var(--bg-sunk) 80.8%, transparent) 36.4%, color-mix(in oklab, var(--bg-sunk) 62.4%, transparent) 45.5%, color-mix(in oklab, var(--bg-sunk) 37.6%, transparent) 54.5%, color-mix(in oklab, var(--bg-sunk) 19.2%, transparent) 63.6%, color-mix(in oklab, var(--bg-sunk) 8.1%, transparent) 72.7%, color-mix(in oklab, var(--bg-sunk) 2.4%, transparent) 81.8%, color-mix(in oklab, var(--bg-sunk) 0.3%, transparent) 90.9%, color-mix(in oklab, var(--bg-sunk) 0.0%, transparent) 100.0%);
+  --grad-glow: radial-gradient(in oklab closest-side, color-mix(in oklab, var(--glow-c) 100.0%, transparent) 0.0%, color-mix(in oklab, var(--glow-c) 99.7%, transparent) 9.1%, color-mix(in oklab, var(--glow-c) 97.6%, transparent) 18.2%, color-mix(in oklab, var(--glow-c) 91.9%, transparent) 27.3%, color-mix(in oklab, var(--glow-c) 80.8%, transparent) 36.4%, color-mix(in oklab, var(--glow-c) 62.4%, transparent) 45.5%, color-mix(in oklab, var(--glow-c) 37.6%, transparent) 54.5%, color-mix(in oklab, var(--glow-c) 19.2%, transparent) 63.6%, color-mix(in oklab, var(--glow-c) 8.1%, transparent) 72.7%, color-mix(in oklab, var(--glow-c) 2.4%, transparent) 81.8%, color-mix(in oklab, var(--glow-c) 0.3%, transparent) 90.9%, color-mix(in oklab, var(--glow-c) 0.0%, transparent) 100.0%);
+}
+
+:root {
+  --grad-trail: linear-gradient(in oklab to bottom, color-mix(in oklab, var(--text) 0.0%, transparent) 0.0%, color-mix(in oklab, var(--text) 0.5%, transparent) 11.1%, color-mix(in oklab, var(--text) 4.4%, transparent) 22.2%, color-mix(in oklab, var(--text) 14.8%, transparent) 33.3%, color-mix(in oklab, var(--text) 35.1%, transparent) 44.4%, color-mix(in oklab, var(--text) 64.9%, transparent) 55.6%, color-mix(in oklab, var(--text) 85.2%, transparent) 66.7%, color-mix(in oklab, var(--text) 95.6%, transparent) 77.8%, color-mix(in oklab, var(--text) 99.5%, transparent) 88.9%, color-mix(in oklab, var(--text) 100.0%, transparent) 100.0%);
+  --grad-band: linear-gradient(in oklab to bottom, color-mix(in oklab, var(--bg-sunk) 0.0%, transparent) 0.0%, color-mix(in oklab, var(--bg-sunk) 0.5%, transparent) 2.4%, color-mix(in oklab, var(--bg-sunk) 4.4%, transparent) 4.9%, color-mix(in oklab, var(--bg-sunk) 14.8%, transparent) 7.3%, color-mix(in oklab, var(--bg-sunk) 35.1%, transparent) 9.8%, color-mix(in oklab, var(--bg-sunk) 64.9%, transparent) 12.2%, color-mix(in oklab, var(--bg-sunk) 85.2%, transparent) 14.7%, color-mix(in oklab, var(--bg-sunk) 95.6%, transparent) 17.1%, color-mix(in oklab, var(--bg-sunk) 99.5%, transparent) 19.6%, color-mix(in oklab, var(--bg-sunk) 100.0%, transparent) 22.0%, color-mix(in oklab, var(--bg-sunk) 100.0%, transparent) 78.0%, color-mix(in oklab, var(--bg-sunk) 99.5%, transparent) 80.4%, color-mix(in oklab, var(--bg-sunk) 95.6%, transparent) 82.9%, color-mix(in oklab, var(--bg-sunk) 85.2%, transparent) 85.3%, color-mix(in oklab, var(--bg-sunk) 64.9%, transparent) 87.8%, color-mix(in oklab, var(--bg-sunk) 35.1%, transparent) 90.2%, color-mix(in oklab, var(--bg-sunk) 14.8%, transparent) 92.7%, color-mix(in oklab, var(--bg-sunk) 4.4%, transparent) 95.1%, color-mix(in oklab, var(--bg-sunk) 0.5%, transparent) 97.6%, color-mix(in oklab, var(--bg-sunk) 0.0%, transparent) 100.0%);
+}

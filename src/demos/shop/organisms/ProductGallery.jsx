@@ -31,7 +31,7 @@ export default function ProductGallery({ img, name, stageRef }) {
           {view === 'studio' && <Photo name={img} w={900} alt={name} eager />}
           {view === 'room' && (
             <Photo
-              name={room} w={900} alt={`${name} styled in a living room`}
+              name={room} w={900} alt={`${name} styled at home`}
               fallback={<RoomScene img={img} label={`${name} shown on a shelf in a living room`} />}
             />
           )}
