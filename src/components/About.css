@@ -1,77 +1,74 @@
-.about__grid {
+/* Skills first, then courses beside experience and education. */
+.toolkit__groups {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(28px, 4vw, 56px);
-  width: 100%;
-  align-items: start;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-6) var(--col-gap);
 }
 
-.about__details {
-  padding: 8px 24px;
+.toolkit__name {
+  margin-bottom: var(--sp-3);
+  padding-bottom: var(--sp-3);
+  border-bottom: 1.5px solid var(--line-strong);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-strong);
+  letter-spacing: 0;
 }
 
-.about__row {
+.creds { margin-top: var(--sp-8); }
+
+@media (max-width: 1023px) {
+  .toolkit__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 599px) {
+  .toolkit__groups { grid-template-columns: minmax(0, 1fr); }
+}
+
+.creds__certs { grid-column: 1 / span 8; }
+.creds__side { grid-column: 9 / -1; display: grid; gap: var(--sp-7); align-content: start; }
+
+.creds__heading {
+  padding-bottom: var(--sp-3);
+  border-bottom: 2px solid var(--text);
+  font-size: var(--fs-lg);
+  color: var(--text);
+}
+
+.cert {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  padding: 18px 0;
+  gap: var(--sp-5);
+  min-height: 72px;
+  padding-block: var(--sp-4);
+  border-bottom: 1.5px solid var(--line);
 }
 
-.about__row + .about__row {
-  border-top: 1px solid var(--line);
-}
+.cert__title { font-weight: var(--fw-strong); }
 
-.about__row dt {
+.cert__meta {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-sm);
   color: var(--text-2);
 }
 
-.about__row dd {
-  text-align: right;
-  font-weight: 500;
+.cert__link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-ui);
+  white-space: nowrap;
 }
 
-.about__row dd a {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-color: var(--line-strong);
+@media (max-width: 1023px) {
+  .creds { row-gap: var(--sp-7); }
+  .creds__certs,
+  .creds__side { grid-column: 1 / -1; }
 }
 
-.about__school {
-  padding: 20px 24px;
-}
-
-.about__school + .about__school {
-  margin-top: 14px;
-}
-
-.about__school-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: .875rem;
-  color: var(--text-2);
-  font-variant-numeric: tabular-nums;
-}
-
-.about__school h3 {
-  margin-top: 6px;
-  font-family: var(--font-display);
-  font-weight: 540;
-  font-size: 1.35rem;
-  line-height: 1.25;
-}
-
-@media (max-width: 900px) {
-  .about__grid {
-    grid-template-columns: 1fr;
-    max-width: 620px;
-    margin-inline: auto;
-  }
-}
-
-@media (max-width: 420px) {
-  .about__details { padding: 4px 18px; }
-  .about__row { flex-direction: column; gap: 2px; padding: 13px 0; }
-  .about__row dd { text-align: left; }
+@media (max-width: 599px) {
+  .cert { flex-direction: column; align-items: flex-start; gap: var(--sp-1); }
 }

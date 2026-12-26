@@ -1,13 +1,19 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { availability, contact, contacts, github, hero, profile } from '../data/portfolio';
-import { mailtoHref } from '../lib/mailto';
+import copyIcon from 'react-useanimations/lib/copy';
+import download from 'react-useanimations/lib/download';
+import githubIcon from 'react-useanimations/lib/github';
+import linkedin from 'react-useanimations/lib/linkedin';
+import mail from 'react-useanimations/lib/mail';
+import { availability, contact, contacts, github, profile } from '../data/portfolio';
+import AnimLink from './AnimLink';
 import { scrollToId } from '../lib/stops';
-import { Logo } from './Icons';
 import SuccessIcon from './SuccessIcon';
 import Section from './Section';
 import { Reveal, RevealItem } from './Reveal';
 import './Contact.css';
+
+const ICONS = { mail, linkedin, github: githubIcon, download };
 
 function Channel({ item }) {
   const [copied, setCopied] = useState(false);
@@ -15,7 +21,7 @@ function Channel({ item }) {
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(item.details);
+      await navigator.clipboard.writeText(item.copy ?? item.details);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -25,25 +31,23 @@ function Channel({ item }) {
 
   return (
     <RevealItem as="li" className="channel panel">
-      <h3 className="channel__name"><Logo name={item.logo} size={22} />{item.site}</h3>
+      <h3 className="channel__name">{item.site}</h3>
       <p className="channel__details">{item.details}</p>
       <div className="btn-row channel__actions">
-        {item.url ? (
-          <a
-            className="btn"
-            href={item.url}
-            target={external ? '_blank' : undefined}
-            rel={external ? 'noopener noreferrer' : undefined}
-          >
-            {item.action}
-          </a>
+        <AnimLink
+          className="btn"
+          icon={ICONS[item.icon]}
+          interaction={item.icon === 'download' ? 'hover' : undefined}
+          href={item.url}
+          target={external ? '_blank' : undefined}
+          rel={external ? 'noopener noreferrer' : undefined}
+        >
+          {item.action}
+        </AnimLink>
+        {copied ? (
+          <button type="button" className="btn" aria-live="polite"><SuccessIcon size={18} />Copied</button>
         ) : (
-          <span className="btn btn--disabled" aria-disabled="true">Link coming soon</span>
-        )}
-        {item.url && (
-          <button type="button" className="btn" onClick={copy} aria-live="polite">
-            {copied ? <><SuccessIcon size={18} />Copied</> : 'Copy'}
-          </button>
+          <AnimLink as="button" type="button" className="btn" icon={copyIcon} onClick={copy}>Copy</AnimLink>
         )}
       </div>
     </RevealItem>
@@ -56,15 +60,12 @@ export default function Contact() {
       <Section id="contact" title={contact.title} lead={contact.lead} band>
         <div className="grid contact__grid">
           <Reveal className="contact__cta" amount={0.1}>
-            <RevealItem as="p" className="contact__urgency">
-              <span className="mark">{contact.urgency}</span>
-            </RevealItem>
-            <RevealItem as="div" className="btn-row contact__actions">
-              <a className="btn btn--solid" href={mailtoHref(hero.primary)}>{contact.primaryLabel}</a>
+            <RevealItem as="div" className="btn-row">
+              <AnimLink className="btn btn--solid" icon={mail} href={`mailto:${profile.email}`}>{contact.primaryLabel}</AnimLink>
             </RevealItem>
             <RevealItem as="p" className="contact__avail">
               <span className="status__dot" aria-hidden="true" />
-              {availability.status}. {availability.reply}
+              {availability.status}
             </RevealItem>
           </Reveal>
 

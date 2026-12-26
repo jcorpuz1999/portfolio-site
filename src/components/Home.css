@@ -58,6 +58,7 @@
   line-height: 1.04;
   letter-spacing: -0.025em;
   color: var(--display);
+  text-wrap: balance;
 }
 
 .hero__lead {
@@ -119,4 +120,7 @@
 @media (max-width: 599px) {
   .hero { padding-block: var(--sp-8) var(--sp-6); }
   .ledger { grid-template-columns: minmax(0, 1fr); }
+  /* "Developer" must fit beside its highlight on the narrowest phones. */
+  .hero__title { font-size: clamp(1.75rem, 9vw, 2.75rem); }
+  .hero__title .hl { box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 }

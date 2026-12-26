@@ -17,11 +17,12 @@ npm run deploy     # builds, then publishes dist/ to the gh-pages branch
 
 | Path | What it holds |
 | --- | --- |
-| `src/data/portfolio.js` | All the portfolio text: headline, profit levers, calculator defaults, case studies, process, credentials, contact. Items marked `CONFIRM` are promises (availability, reply time, free review) you must keep true |
+| `src/data/portfolio.js` | All the portfolio text: headline, case studies, live project blurbs, skills, contact. Check the lines marked `CONFIRM` |
 | `src/data/projects.js` | The list on the Templates and side projects page |
 | `src/styles/tokens.css` | The design system: colours, type scale, spacing, shadows, gradients, motion |
 | `src/lib/motion.js` | Motion numbers in one place: frame rates, press scale, expand, tick, digit roll, pull |
-| `src/pages/PortfolioPage.jsx` | The main one-page portfolio (node navigation, six sections: Overview, How I grow your profit, Proof, How we work, Credentials, Contact) |
+| `src/pages/PortfolioPage.jsx` | The main one-page portfolio (node navigation, five sections: Overview, Selected work, Live projects, About, Contact) |
+| `src/components/AnimLink.jsx` | A link or button with an animated [useAnimations](https://useanimations.com) icon (MIT) |
 | `src/pages/ProjectsPage.jsx` | Templates and side projects list, at `#/projects` |
 | `src/pages/EmailDemoPage.jsx` | Email viewer, at `#/projects/email` |
 | `public/demos/email/` | The email itself (`order-confirmation.html`) and its images |

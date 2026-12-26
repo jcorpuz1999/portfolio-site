@@ -3,17 +3,6 @@
 .contact__cta { grid-column: 1 / span 6; }
 .channels { grid-column: 7 / -1; list-style: none; }
 
-.contact__urgency {
-  max-width: 26ch;
-  text-wrap: balance;
-  font-family: var(--font-display);
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-display);
-  line-height: 1.35;
-}
-
-.contact__actions { margin-top: var(--sp-6); }
-
 .contact__avail {
   display: flex;
   align-items: center;
@@ -57,7 +46,7 @@
   grid-row: 1 / span 2;
 }
 
-.channel .btn { padding: 0 var(--sp-4); }
+.channel .btn { padding: 0 var(--sp-4); --ua-knockout: var(--panel); }
 
 .site-footer {
   position: relative;
