@@ -1,3 +1,4 @@
+import SuccessIcon from '../../components/SuccessIcon';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -296,10 +297,9 @@ function Toast({ toast, onDone }) {
     const t = setTimeout(() => doneRef.current(), toast.duration || 4200);
     return () => clearTimeout(t);
   }, [toast.id, toast.duration]);
-  const Icon = toast.tone === 'bad' ? TriangleAlert : CheckCircle2;
   return (
     <div className={`a-toast a-toast--${toast.tone}`} role="status">
-      <Icon size={18} aria-hidden="true" />
+      {toast.tone === 'bad' ? <TriangleAlert size={18} aria-hidden="true" /> : <SuccessIcon size={20} />}
       <span>{toast.text}</span>
       {toast.to && <Link to={toast.to} className="a-toast__link" onClick={onDone}>{toast.linkLabel || 'View'}</Link>}
       <button type="button" aria-label="Dismiss" onClick={onDone}><X size={15} aria-hidden="true" /></button>

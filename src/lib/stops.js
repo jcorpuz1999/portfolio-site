@@ -1,16 +1,9 @@
-import { skills, experience, certifications } from '../data/portfolio';
-
-export const PAGE_SIZE = { skills: 6, experience: 3, certifications: 6 };
-
 export const nodes = [
-  { id: 'home', label: 'Personal details', icon: 'user',
-    sub: { id: 'about', label: 'Education and details' } },
-  { id: 'skills', label: 'Skills', icon: 'code',
-    sub: skills.length > PAGE_SIZE.skills ? { id: 'skills-more', label: 'More skills' } : null },
-  { id: 'experience', label: 'Experience', icon: 'timeline',
-    sub: experience.projects.length > PAGE_SIZE.experience ? { id: 'experience-more', label: 'More experience' } : null },
-  { id: 'certifications', label: 'Certifications', icon: 'award',
-    sub: certifications.length > PAGE_SIZE.certifications ? { id: 'certifications-more', label: 'More certifications' } : null },
+  { id: 'home', label: 'Overview', icon: 'user', sub: null },
+  { id: 'value', label: 'How I grow your profit', icon: 'trend', sub: null },
+  { id: 'work', label: 'Proof', icon: 'timeline', sub: null },
+  { id: 'process', label: 'How we work', icon: 'steps', sub: null },
+  { id: 'credentials', label: 'Credentials', icon: 'award', sub: null },
   { id: 'contact', label: 'Contact', icon: 'mail', sub: null },
 ];
 
@@ -22,9 +15,15 @@ export const stops = nodes.flatMap((node, i) => [
   ...(node.sub ? [{ id: node.sub.id, pos: (i + 0.5) * step }] : []),
 ]);
 
+/*
+ * Scrolls to a section and moves keyboard focus with it, so a keyboard user
+ * lands on the section's heading instead of staying behind on the link they used.
+ */
 export function scrollToId(id) {
   const el = document.getElementById(id);
   if (!el) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  const target = el.querySelector('[data-focus-target]');
+  if (target) target.focus({ preventScroll: true });
 }

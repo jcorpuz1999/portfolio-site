@@ -11,7 +11,7 @@ function Item({ title, children, defaultOpen }) {
       <h3>
         <button type="button" aria-expanded={open} aria-controls={`${id}-panel`} onClick={() => setOpen(o => !o)}>
           {title}
-          <ChevronDown size={18} aria-hidden="true" style={{ transform: open ? 'rotate(180deg)' : 'none', transition: 'transform var(--s-dur-base) var(--s-ease-io)' }} />
+          <ChevronDown size={18} aria-hidden="true" style={{ transform: open ? 'rotate(180deg)' : 'none', transition: 'transform var(--dur-expand) var(--ease-expand)' }} />
         </button>
       </h3>
       <AnimatePresence initial={false}>
@@ -21,8 +21,8 @@ function Item({ title, children, defaultOpen }) {
             role="region"
             style={{ overflow: 'hidden' }}
             initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1, transition: { duration: DUR.base, ease: EASE.out } }}
-            exit={{ height: 0, opacity: 0, transition: { duration: DUR.fast, ease: EASE.in } }}
+            animate={{ height: 'auto', opacity: 1, transition: { duration: DUR.expand, ease: EASE.expand } }}
+            exit={{ height: 0, opacity: 0, transition: { duration: DUR.expand, ease: EASE.expand } }}
           >
             <div className="s-acc__body">{children}</div>
           </motion.div>

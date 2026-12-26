@@ -17,9 +17,11 @@ npm run deploy     # builds, then publishes dist/ to the gh-pages branch
 
 | Path | What it holds |
 | --- | --- |
-| `src/data/portfolio.js` | All the portfolio text: experience, skills, certifications, contact |
+| `src/data/portfolio.js` | All the portfolio text: headline, profit levers, calculator defaults, case studies, process, credentials, contact. Items marked `CONFIRM` are promises (availability, reply time, free review) you must keep true |
 | `src/data/projects.js` | The list on the Templates and side projects page |
-| `src/pages/PortfolioPage.jsx` | The main one-page portfolio (node navigation, six sections) |
+| `src/styles/tokens.css` | The design system: colours, type scale, spacing, shadows, gradients, motion |
+| `src/lib/motion.js` | Motion numbers in one place: frame rates, press scale, expand, tick, digit roll, pull |
+| `src/pages/PortfolioPage.jsx` | The main one-page portfolio (node navigation, six sections: Overview, How I grow your profit, Proof, How we work, Credentials, Contact) |
 | `src/pages/ProjectsPage.jsx` | Templates and side projects list, at `#/projects` |
 | `src/pages/EmailDemoPage.jsx` | Email viewer, at `#/projects/email` |
 | `public/demos/email/` | The email itself (`order-confirmation.html`) and its images |
@@ -32,6 +34,44 @@ npm run deploy     # builds, then publishes dist/ to the gh-pages branch
 | `src/demos/Photo.jsx` | Photo component that falls back to a drawn product if a photo fails |
 | `src/assets/photos/` | Photo files that ship with the site, named by key (`mug-sage.jpg`) |
 | `scripts/fetch-photos.mjs` | `npm run photos`: downloads the listed photos into `src/assets/photos` |
+
+## Design system
+
+Everything visual comes from `src/styles/tokens.css`, so a change there changes the whole portfolio.
+
+- **One hue per theme, two families.** Dark: navy paper (hue 267) with cream ink (hue 95). Light: warm paper (hue 82) with violet ink (hue 276). Every shade in a family keeps its hue and only lightness and chroma change.
+- **Highlights stick out.** `--mark` is a bright yellow on dark and a solid violet on light, and is only used on the one thing that matters in a block.
+- **Type.** Fraunces for headings, Instrument Sans for text. Nothing below 15px (`--fs-sm`) and nothing lighter than weight 400.
+- **Shadows are tinted** with the surface hue (`--sh-1/2/3`), never black. **Gradients are eased** (12 stops in OKLab), so there are no visible bands.
+- **Buttons never wrap.** Button rows stay on one line where they fit and stack full width on phones.
+- **Focus ring.** Every control keeps a 3px ring on keyboard focus, and focus moves to the section heading when you jump with the navigation, so keyboard users never lose their place.
+- **Contrast.** Body text, links, highlights and the focus ring all pass WCAG AA in both themes. Re-check the pairs if you change a colour.
+
+The demos (shop, admin, email) keep their own brand colours on purpose, because they stand in for other businesses.
+
+## Motion rules
+
+All numbers live in `src/lib/motion.js` and `tokens.css`.
+
+| What | Rule | Where |
+| --- | --- | --- |
+| Frame rate | 60 fps is normal, 120 fps is the best case (everything is scaled by frame time, so it follows the display), 25 fps is the floor | `Background.jsx` |
+| Button press | Scales to 95% in 90ms, then springs back with a little overshoot. Very wide buttons shrink by at most 18px | `lib/press.js`, started in `main.jsx` |
+| Numbers that change | Digits roll, one place at a time, 100ms apart, starting with the last digit | `components/RollingText.jsx` |
+| Cards that expand | 350ms, ease-out (fast first, then slow) | `components/Expand.jsx`, `--dur-expand` |
+| Success icon | The circle draws first (250ms), then the tick (to 470ms in total) | `components/SuccessIcon.jsx` |
+| Pull to refresh | Phone width only. Wider screens get a Refresh button that does the same thing | `components/PullToRefresh.jsx`, `RefreshButton.jsx` |
+| Reduced motion | Everything above turns off or becomes instant when the visitor asks for less motion | all of the above |
+
+**Frame-rate guard.** The background canvas times its own frames. If it cannot stay near 60 fps for two measurements in a row it switches to a light version (fewer moving dots, normal resolution, no cursor glow). If the light version cannot hold 25 fps it stops animating and keeps a still dot grid, so the background never drags the page down. You can see the current level in the browser with `document.querySelector('canvas.background').dataset.quality` (`full`, `light` or `still`).
+
+**Pull to refresh.** On a phone, pull down from the top of the page. On the portfolio it reloads the page, in the admin demo it brings in a few made-up orders (so the dashboard numbers roll), and in the shop it re-checks an order's status on the tracking page. On wider screens use the Refresh button (top right on the portfolio and admin, next to the order status in the shop). Both call `triggerRefresh()` in `src/lib/ptr.js`, so they show the same spinner and tick. The gesture ignores sideways swipes, scrolling inside the page, open dialogs and sliders.
+
+## Meta tags and the preview image
+
+`index.html` holds the title, description, canonical link, theme colours, Open Graph and Twitter tags, and the JSON-LD for search engines. The preview image is `public/og-preview.png` (1200 by 630). To change it, edit `scripts/og-preview.html`, open it in a browser at 1200 by 630 and save a screenshot over the PNG. Chat apps cache previews, so use their debugger to refresh a link after you change it.
+
+`public/sitemap.xml` and `public/robots.txt` are included. GitHub Pages serves them under `/portfolio-site/`, where crawlers do not look, so submit the sitemap URL in Google Search Console instead.
 
 ## Routes
 
@@ -112,7 +152,7 @@ npm run photos
 ```
 
 It downloads about 1200 px wide copies of the listed photos into
-`src/assets/photos/` (15 files, a couple of MB). It skips any key that already has
+`src/assets/photos/` (19 files, a few MB). It skips any key that already has
 a file, so a photo you saved yourself is never replaced. Use
 `npm run photos -- --force` to download again, or
 `npm run photos -- --only=mug-sage,room-living` to fetch just some.

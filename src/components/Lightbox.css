@@ -1,0 +1,60 @@
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+  background: color-mix(in oklab, var(--bg-sunk) 94%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.lightbox img {
+  min-height: 0;
+  max-height: calc(100% - 72px);
+  max-width: min(440px, 100%);
+  object-fit: contain;
+  border-radius: var(--r-lg);
+  border: 1.5px solid var(--line-strong);
+  box-shadow: var(--sh-3);
+}
+
+.lightbox__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.lightbox__bar span {
+  min-width: 5em;
+  text-align: center;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-ui);
+  white-space: nowrap;
+}
+
+.lightbox__bar button {
+  min-width: 48px;
+  height: 48px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--line-strong);
+  color: var(--text);
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: border-color var(--dur-2);
+}
+
+.lightbox__bar button:hover { border-color: var(--text); }
+
+.lightbox__bar .lightbox__close {
+  padding: 0 var(--sp-5);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-ui);
+  white-space: nowrap;
+}

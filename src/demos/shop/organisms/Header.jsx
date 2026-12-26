@@ -1,3 +1,4 @@
+import RollingText from '../../../components/RollingText';
 import { useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Heart, Menu, Moon, Search, ShoppingBag, Sun, X } from 'lucide-react';
@@ -50,7 +51,7 @@ export default function Header() {
           </button>
           <button type="button" ref={registerCartIcon} className="s-iconbtn s-header__cart" aria-label={`Open cart, ${shop.count} ${shop.count === 1 ? 'item' : 'items'}`} onClick={openCart}>
             <ShoppingBag size={22} aria-hidden="true" />
-            {shop.count > 0 && <span key={shop.count} className="s-count">{shop.count}</span>}
+            {shop.count > 0 && <span className="s-count"><RollingText value={String(shop.count)} /></span>}
           </button>
         </div>
       </div>

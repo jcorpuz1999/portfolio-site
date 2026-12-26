@@ -8,7 +8,7 @@
 
 .email__bar-gap { flex: 1; }
 
-.email__bar .btn { padding-block: 8px; font-size: .88rem; }
+.email__bar .btn { padding-block: 8px; font-size: .9375rem; }
 .email__bar .btn:disabled { opacity: .5; cursor: default; }
 
 .seg {
@@ -22,7 +22,7 @@
 .seg__btn {
   padding: 6px 16px;
   border-radius: 999px;
-  font-size: .88rem;
+  font-size: .9375rem;
   font-weight: 500;
   color: var(--text-2);
   transition: background-color .2s, color .2s;
@@ -80,10 +80,10 @@
 }
 
 .email__meta { min-width: 0; }
-.email__from { font-size: .9rem; line-height: 1.4; color: #1c2b2e; }
+.email__from { font-size: .9375rem; line-height: 1.4; color: #1c2b2e; }
 .email__from span { color: #5b6e72; margin-left: 6px; }
 .email__subject { margin-top: 2px; font-size: .95rem; font-weight: 600; line-height: 1.35; color: #1c2b2e; }
-.email__pre { margin-top: 2px; font-size: .84rem; line-height: 1.4; color: #5b6e72; }
+.email__pre { margin-top: 2px; font-size: .9375rem; line-height: 1.4; color: #5b6e72; }
 
 .email__frame {
   display: block;

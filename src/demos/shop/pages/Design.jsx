@@ -50,7 +50,7 @@ const SOURCES = [
 
 function DurationDemo() {
   const [run, setRun] = useState(0);
-  const rows = [['Fast', 150, 'Presses, hovers, checkboxes'], ['Base', 240, 'Drawers, accordions, toasts, page fade'], ['Slow', 400, 'Grid entrance, hero, order tick']];
+  const rows = [['Fast', 150, 'Hovers, checkboxes'], ['Base', 240, 'Drawers, toasts, page fade'], ['Expand', 350, 'Accordions and cards, ease out'], ['Tick', 470, 'Circle, then tick'], ['Slow', 400, 'Grid entrance, hero']];
   return (
     <div className="s-demo">
       <div key={run} className="s-dd">

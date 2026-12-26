@@ -1,0 +1,20 @@
+/* Sits to the left of the theme switch and matches it. */
+.refresh-button {
+  position: fixed;
+  z-index: 30;
+  top: clamp(16px, 2.5vw, 32px);
+  right: calc(clamp(16px, 2.5vw, 32px) + 46px + 12px);
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--text);
+  transition: border-color var(--dur-2) var(--ease-out);
+}
+
+.refresh-button:hover { border-color: var(--text); }
+.refresh-button[aria-disabled='true'] { opacity: 0.6; cursor: progress; }
+.refresh-button svg { width: 22px; height: 22px; }

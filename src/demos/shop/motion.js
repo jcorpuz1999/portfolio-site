@@ -1,13 +1,16 @@
 /*
  * Motion rules for the shop, written down once so every screen agrees.
  * Short and eased: 150 ms for small feedback, 240 ms for things moving on
- * screen, 400 ms for the biggest moves. Things enter slower than they leave.
- * No bounce, and checkout stays almost still.
+ * screen, 350 ms (ease out, fast first then slow) when a card or accordion opens,
+ * 400 ms for the biggest moves. Buttons shrink to 95% when pressed and spring back
+ * (see src/lib/press.js). The only bounce is that press spring, and checkout stays
+ * almost still.
  */
 import { reducedMotion } from './hooks';
+import { EXPAND } from '../../lib/motion';
 
-export const DUR = { fast: 0.15, base: 0.24, slow: 0.4 };
-export const EASE = { out: [0.2, 0.8, 0.2, 1], in: [0.4, 0, 1, 1], inOut: [0.4, 0, 0.2, 1] };
+export const DUR = { fast: 0.15, base: 0.24, expand: EXPAND.duration, slow: 0.4 };
+export const EASE = { out: [0.2, 0.8, 0.2, 1], expand: EXPAND.ease, in: [0.4, 0, 1, 1], inOut: [0.4, 0, 0.2, 1] };
 
 /* A copy of the product photo travels to the cart icon, so the shopper sees where it went. */
 export function flyToCart(fromEl, toEl, src) {

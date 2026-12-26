@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { PackageSearch } from 'lucide-react';
+import { PackageSearch, RefreshCw } from 'lucide-react';
 import { useShop, useTitle } from '../hooks';
 import { findOrder, timelineFor } from '../lib/orders';
 import { formatRange } from '../lib/delivery';
@@ -11,13 +11,20 @@ import { Skeleton, Spinner } from '../atoms/Spinner';
 import FormField from '../molecules/FormField';
 import OrderDetails from '../organisms/OrderDetails';
 import OrderTimeline from '../organisms/OrderTimeline';
+import PullToRefresh from '../../../components/PullToRefresh';
+import { triggerRefresh, useRefreshBusy } from '../../../lib/ptr';
+import { useMobileView } from '../../../lib/useMobileView';
+
+const clock = ms => new Date(ms).toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit', second: '2-digit' });
 
 const SAMPLE = { order: 'ALN-10428', email: 'ana.reyes@example.com' };
 
 export default function Track() {
   const shop = useShop();
   const [params] = useSearchParams();
-  const [now] = useState(() => Date.now());
+  const [now, setNow] = useState(() => Date.now());
+  const mobile = useMobileView();
+  const refreshing = useRefreshBusy();
   const [form, setForm] = useState(() => ({ order: params.get('order') || '', email: params.get('email') || '' }));
   const [query, setQuery] = useState(() => (params.get('order') && params.get('email') ? { order: params.get('order'), email: params.get('email') } : null));
   const [errors, setErrors] = useState({});
@@ -25,6 +32,12 @@ export default function Track() {
   const timer = useRef(0);
   useEffect(() => () => clearTimeout(timer.current), []);
   useTitle('Track an order');
+
+  // Pull to refresh (phone width) and the Refresh status button (wider) both run this.
+  const recheck = async () => {
+    await new Promise(resolve => { setTimeout(resolve, 450); });
+    setNow(Date.now());
+  };
 
   const order = useMemo(() => (query ? findOrder(query, shop.orders, now) : null), [query, shop.orders, now]);
 
@@ -70,6 +83,16 @@ export default function Track() {
               <section className="s-card-panel" aria-labelledby="tr-h">
                 <h2 className="s-h3" id="tr-h">{order.id}</h2>
                 <p className="s-muted s-track__eta">Expected {formatRange(order.range)}</p>
+                <div className="s-track__check">
+                  <p className="s-small s-muted">
+                    Last checked {clock(now)}.{mobile && ' Pull down to check again.'}
+                  </p>
+                  {!mobile && (
+                    <Button variant="soft" aria-disabled={refreshing || undefined} onClick={() => { if (!refreshing) triggerRefresh(); }}>
+                      <RefreshCw size={16} aria-hidden="true" /> Refresh status
+                    </Button>
+                  )}
+                </div>
                 <OrderTimeline steps={timelineFor(order)} />
               </section>
               <section className="s-card-panel"><h2 className="s-h3 s-card-panel__title">Order details</h2><OrderDetails order={order} /></section>
@@ -91,6 +114,13 @@ export default function Track() {
           )}
         </div>
       </div>
+      {order && !loading && (
+        <PullToRefresh
+          onRefresh={recheck}
+          doneText="Status checked"
+          style={{ '--ptr-bg': 'var(--s-surface)', '--ptr-fg': 'var(--s-brand)', '--ptr-line': 'var(--s-line)', '--ptr-shadow': 'var(--s-shadow)' }}
+        />
+      )}
     </div>
   );
 }

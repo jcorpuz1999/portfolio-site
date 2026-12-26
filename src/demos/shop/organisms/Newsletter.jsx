@@ -1,5 +1,5 @@
+import SuccessIcon from '../../../components/SuccessIcon';
 import { useState } from 'react';
-import { Check } from 'lucide-react';
 import * as v from '../lib/validate';
 import { Input } from '../atoms/Fields';
 import Button from '../atoms/Button';
@@ -23,7 +23,7 @@ export default function Newsletter() {
           <p className="s-muted">One email when something new is poured, woven or glazed. Use WELCOME10 for 10% off your first order.</p>
         </div>
         {done ? (
-          <p className="s-news__done" role="status"><span><Check size={20} aria-hidden="true" /></span> You are on the list. This is a demo, so no email will arrive.</p>
+          <p className="s-news__done" role="status"><span><SuccessIcon size={22} /></span> You are on the list. This is a demo, so no email will arrive.</p>
         ) : (
           <form onSubmit={submit} noValidate>
             <FormField label="Email address" error={error} valid={email.length > 4 && !v.email(email)}>

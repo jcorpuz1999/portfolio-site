@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
-  ArrowLeft, Bell, ChartColumn, CircleHelp, LayoutDashboard, LogOut, Menu, Moon, Package, Plus, Search, Settings, Sun, Tags, User, Users, X,
+  ArrowLeft, Bell, ChartColumn, CircleHelp, LayoutDashboard, LogOut, Menu, Moon, Package, Plus, RefreshCw, Search, Settings, Sun, Tags, User, Users, X,
 } from 'lucide-react';
 import { useStore } from './useStore';
 import { useTheme } from '../../context/useTheme';
@@ -12,6 +12,10 @@ import CreateOrderDrawer from './CreateOrderDrawer';
 import { relative } from './format';
 import { NOW } from './data';
 import { to } from './paths';
+import PullToRefresh from '../../components/PullToRefresh';
+import { triggerRefresh, useRefreshBusy } from '../../lib/ptr';
+import { useMobileView } from '../../lib/useMobileView';
+import { newDemoOrders } from './refresh';
 
 const NAV = [
   { path: '', label: 'Dashboard', icon: LayoutDashboard, end: true, key: 'd' },
@@ -115,8 +119,10 @@ function HelpModal({ onClose }) {
 }
 
 export default function Shell() {
-  const { state, dispatch } = useStore();
+  const { state, dispatch, toast } = useStore();
   const { theme, toggleTheme } = useTheme();
+  const mobile = useMobileView();
+  const refreshing = useRefreshBusy();
   const location = useLocation();
   const navigate = useNavigate();
   const [navOpen, setNavOpen] = useState(false);
@@ -125,6 +131,21 @@ export default function Shell() {
   const [create, setCreate] = useState(null);
   const mainRef = useRef(null);
   const gRef = useRef(0);
+  const round = useRef(0);
+  const arrived = useRef(0);
+
+  // Pull to refresh (phone width) and the Refresh button (wider) both end up here.
+  const refresh = async () => {
+    await new Promise(resolve => { setTimeout(resolve, 450); });
+    const orders = newDemoOrders(state, round.current);
+    round.current += 1;
+    arrived.current = orders.length;
+    orders.forEach(o => dispatch({ type: 'order/create', ...o }));
+  };
+  const refreshed = () => {
+    const n = arrived.current;
+    if (n) toast(n === 1 ? '1 new order came in' : `${n} new orders came in`);
+  };
 
   const openCreate = useCallback((opts = {}) => setCreate(opts), []);
   const openPalette = useCallback(() => setPalette(true), []);
@@ -205,6 +226,14 @@ export default function Shell() {
           </button>
           <div className="a-top__right">
             <Button variant="primary" icon={Plus} className="a-top__create" onClick={() => openCreate()}>Create order</Button>
+            {!mobile && (
+              <IconButton
+                label="Refresh data"
+                icon={RefreshCw}
+                aria-disabled={refreshing || undefined}
+                onClick={() => { if (!refreshing) triggerRefresh(); }}
+              />
+            )}
             <Notifications />
             <IconButton label="Keyboard shortcuts and help" icon={CircleHelp} onClick={openHelp} />
             <IconButton label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} icon={theme === 'dark' ? Sun : Moon} onClick={toggleTheme} />
@@ -217,6 +246,12 @@ export default function Shell() {
       </div>
 
       <ToastHost />
+      <PullToRefresh
+        onRefresh={refresh}
+        onDone={refreshed}
+        doneText="Orders updated"
+        style={{ '--ptr-bg': 'var(--a-surface)', '--ptr-fg': 'var(--a-accent)', '--ptr-line': 'var(--a-line-strong)', '--ptr-shadow': 'var(--a-shadow)' }}
+      />
       {palette && <CommandPalette onClose={() => setPalette(false)} onCreateOrder={() => openCreate()} onHelp={openHelp} />}
       {help && <HelpModal onClose={() => setHelp(false)} />}
       {create && <CreateOrderDrawer preselect={create.customerId} onClose={() => setCreate(null)} />}

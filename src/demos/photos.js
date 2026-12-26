@@ -19,8 +19,13 @@ const LOCAL = Object.fromEntries(
     .map(([path, url]) => [path.split('/').pop().replace(/\.[^.]+$/, ''), url]),
 );
 
-/* Which room scene suits which product. */
+/* Which room scene suits which product. Every product has a scene of its own,
+   so the "In a room" view is never the same picture twice. */
 const ROOM_FOR = [
+  [/^mug-/, 'room-mug'],
+  [/^napkins-/, 'room-table'],
+  [/^candle-pandan/, 'room-pandan'],
+  [/^candle-calamansi/, 'room-calamansi'],
   [/^candle-/, 'room-candles'],
   [/^planter-/, 'room-shelf'],
   [/^basket-/, 'room-basket'],

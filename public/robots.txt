@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jcorpuz1999.github.io/portfolio-site/sitemap.xml

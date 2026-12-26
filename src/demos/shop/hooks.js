@@ -81,29 +81,6 @@ export function useVisible() {
 }
 
 /* A number that counts to its new value, so a changed price is seen to change. */
-export function useAnimatedNumber(value, ms = 380) {
-  const [shown, setShown] = useState(value);
-  const from = useRef(value);
-  useEffect(() => {
-    const start = from.current;
-    if (start === value) return undefined;
-    let raf;
-    const t0 = performance.now();
-    const tick = now => {
-      const k = Math.min(1, (now - t0) / ms);
-      const eased = 1 - (1 - k) ** 3;
-      const v = k === 1 ? value : start + (value - start) * eased;
-      from.current = v;
-      setShown(v);
-      if (k < 1) raf = requestAnimationFrame(tick);
-    };
-    // With reduced motion the loop finishes on its first frame.
-    raf = requestAnimationFrame(now => tick(reducedMotion() ? t0 + ms : now));
-    return () => cancelAnimationFrame(raf);
-  }, [value, ms]);
-  return shown;
-}
-
 export function useMedia(query) {
   const [match, setMatch] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches);
   useEffect(() => {

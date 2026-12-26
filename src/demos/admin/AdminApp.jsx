@@ -12,8 +12,10 @@ import CustomerDetailPage from './pages/CustomerDetailPage';
 import AnalyticsPage from './pages/AnalyticsPage';
 import SettingsPage from './pages/SettingsPage';
 import NotFoundPage from './pages/NotFoundPage';
+import { usePageTitle } from '../../lib/usePageTitle';
 
 export default function AdminApp() {
+  usePageTitle('Store admin demo | Jeremiah Corpuz');
   return (
     <StoreProvider>
       <Routes>

@@ -1,0 +1,36 @@
+/* One row is one digit tall. Every digit is a strip of rows that slides behind a one-row window. */
+.roll {
+  --roll-h: 1.2em;
+  display: inline-block;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+
+.roll__chars {
+  user-select: none;   /* copying a price copies the real text, not the spare digits */
+  display: inline-flex;
+  height: var(--roll-h);
+  line-height: var(--roll-h);
+  vertical-align: top;
+}
+
+.roll__slot {
+  display: block;
+  width: 1ch;
+  height: var(--roll-h);
+  overflow: hidden;
+  overflow: clip;
+}
+
+.roll__strip {
+  display: block;
+  will-change: transform;
+}
+
+.roll__strip > span {
+  display: block;
+  height: var(--roll-h);
+  text-align: center;
+}
+
+.roll__fixed { display: block; height: var(--roll-h); }

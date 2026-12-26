@@ -118,8 +118,8 @@
   border-radius: 8px;
   background: var(--text);
   color: var(--bg);
-  font-size: .8125rem;
-  font-weight: 500;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-ui);
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
@@ -146,9 +146,8 @@
     width: auto;
     height: calc(92px + env(safe-area-inset-bottom));
     transform: none;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    /* A solid tint, not a blur: blurring what scrolls behind costs frames on phones. */
+    background: color-mix(in oklab, var(--bg) 94%, transparent);
     border-top: 1px solid var(--line);
   }
 
@@ -198,7 +197,7 @@
   }
 }
 
-/* ---------- Small screens: five small dots at the bottom ---------- */
+/* ---------- Small screens: small dots at the bottom ---------- */
 @media (max-width: 767px) {
   .nav {
     height: calc(48px + env(safe-area-inset-bottom));
